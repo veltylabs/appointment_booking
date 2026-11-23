@@ -16,18 +16,18 @@ type stepStaffPicker struct {
 	Element
 	f     *BookingFlow
 	staff *chipgrid.ChipGrid
-	el    *Element
 	chips []chipgrid.Chip
 }
 
 func newStepStaffPicker(f *BookingFlow) *stepStaffPicker {
 	s := &stepStaffPicker{f: f}
 	s.staff = &chipgrid.ChipGrid{OnPick: s.pick}
-	s.el = s.staff.Render()
 	return s
 }
 
-func (s *stepStaffPicker) Render() *Element { return stepBox().Child(s.el) }
+// Render arma un elemento nuevo en cada llamada: un elemento tiene un solo padre, y el menú vuelve a dibujar la
+// pantalla cada vez que se entra a ella.
+func (s *stepStaffPicker) Render() *Element { return stepBox().Child(s.staff.Render()) }
 
 func (s *stepStaffPicker) show() {
 	offers := s.f.choice.offers

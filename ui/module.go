@@ -16,5 +16,13 @@ const NavLabel = "Reserva Hora"
 // PersonalID es la identidad de la pantalla compuesta Personal.
 const PersonalID = "personal"
 
+// Identidad de las pantallas de Personal, para que la app las ponga en su menú.
+//
+// Ejemplo: Screens: []string{ui.ScheduleID, ui.PersonalServicesID}
+const (
+	ScheduleID         = PersonalID + "." + tabSchedule
+	PersonalServicesID = PersonalID + "." + tabServices
+)
+
 // PersonalLabel es el texto visible de la pantalla Personal.
 const PersonalLabel = "Agenda del personal"

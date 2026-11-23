@@ -5,7 +5,6 @@ import (
 	"webtyp.com/fmt"
 	"webtyp.com/lang"
 	"webtyp.com/model"
-	"webtyp.com/time"
 
 	. "webtyp.com/dom"
 
@@ -117,7 +116,7 @@ func (s *stepPaymentPanel) checkConfirmed(attempt int) {
 			}
 			s.notice.Set(lang.Translate(textPaymentRegistered).String()) // Y4-no
 			if attempt < confirmAttempts {
-				time.AfterFunc(confirmRetryMillis, func() { s.checkConfirmed(attempt + 1) })
+				AfterFunc(confirmRetryMillis, func() { s.checkConfirmed(attempt + 1) })
 			}
 		})
 }

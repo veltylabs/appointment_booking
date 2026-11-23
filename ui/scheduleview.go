@@ -7,7 +7,6 @@ import (
 
 	"webtyp.com/components/scheduleeditor"
 	"webtyp.com/crud"
-	"webtyp.com/layout/rightpanel"
 	"webtyp.com/router"
 	"webtyp.com/widget"
 
@@ -184,10 +183,8 @@ func (s *ScheduleView) Render() *Element {
 		Child(Label().Text("Máx. sobrecupo/día:")).
 		Child(overbookInput)
 
-	panel := &rightpanel.RightPanel{
-		Article: Div().Child(controls, Div().BindChildren(s.editor)),
-	}
-	return Div().Set(clsRoot.AsAttr()).Child(panel.Render())
+	// La tarjeta la dibuja la app (view.Screen.Main): aquí solo el contenido.
+	return Div().Set(clsRoot.AsAttr()).Child(controls, Div().BindChildren(s.editor))
 }
 
 // blockStep crea un bloque; dropBlock borra el que ya existe.

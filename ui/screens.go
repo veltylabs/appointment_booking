@@ -34,20 +34,20 @@ func Screens(d view.BrowserDeps, steps Steps) []view.Screen {
 	}
 	caller, zone, ids := d.Caller, d.Zone, d.IDs
 	scheduleScreen := view.Screen{
-		ID:         PersonalID + "." + tabSchedule,
+		ID:         ScheduleID,
 		Label:      lang.Text(labelSchedule),
 		Icon:       PersonalID,
 		Permission: model.ResourceOf(&ab.WorkCalendarConfigModel),
-		Component:  NewScheduleView(caller, zone, ids),
+		Main:       NewScheduleView(caller, zone, ids),
 		Help:       descSchedule,
 	}
 
 	servicesScreen := view.Screen{
-		ID:         PersonalID + "." + tabServices,
+		ID:         PersonalServicesID,
 		Label:      lang.Text(labelServices),
 		Icon:       PersonalID,
 		Permission: model.ResourceOf(&ab.EmployeeServiceConfigModel),
-		Component:  NewServiceConfigView(caller),
+		Main:       NewServiceConfigView(caller),
 		Help:       descServicesConfig,
 	}
 
@@ -64,7 +64,7 @@ func Screens(d view.BrowserDeps, steps Steps) []view.Screen {
 		Label:      lang.Text(NavLabel),
 		Icon:       ID,
 		Permission: model.ResourceOf(&ab.ReservationModel),
-		Component:  NewBookingView(caller, zone, ids, steps),
+		Main:       NewBookingView(caller, zone, ids, steps),
 		Help:       descBooking,
 	}
 
@@ -73,7 +73,7 @@ func Screens(d view.BrowserDeps, steps Steps) []view.Screen {
 		Label:      lang.Text(OnlineLabel),
 		Icon:       ID,
 		Permission: model.ResourceOf(&ab.OnlineReservationModel),
-		Component:  newBookingFlow(caller, zone, ids, Steps{}, true),
+		Main:       newBookingFlow(caller, zone, ids, Steps{}, true),
 		Help:       descOnline,
 	}
 
