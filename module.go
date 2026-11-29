@@ -113,9 +113,10 @@ type Module struct {
 	db       *orm.DB
 	store    *orm.Store
 	ids      model.IDGenerator
-	staff    StaffReader
-	catalog  CatalogReader
-	patients PatientDirectory
+	staff          StaffReader
+	catalog        CatalogReader
+	serviceOptions ServiceOptionReader
+	patients       PatientDirectory
 	pub      events.Publisher
 	hours    OpeningHours
 	payments PaymentGateway
@@ -165,12 +166,14 @@ func New(db *orm.DB, deps Deps) (*Module, error) {
 	if deps.TenantID == "" {
 		return nil, depErr("TenantID")
 	}
+	svcOpts, _ := deps.Catalog.(ServiceOptionReader)
 	m := &Module{
-		db:       db,
-		store:    orm.TenantStore(db, deps.TenantID, deps.IDs),
-		ids:      deps.IDs,
-		staff:    deps.Staff,
-		catalog:  deps.Catalog,
+		db:             db,
+		store:          orm.TenantStore(db, deps.TenantID, deps.IDs),
+		ids:            deps.IDs,
+		staff:          deps.Staff,
+		catalog:        deps.Catalog,
+		serviceOptions: svcOpts,
 		patients: deps.Patients,
 		pub:      deps.Publisher,
 		hours:    deps.Hours,

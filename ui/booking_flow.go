@@ -106,8 +106,9 @@ type BookingFlow struct {
 	steps  Steps // los pasos de otros módulos (mesón); online no los usa
 	online bool
 
-	content *SignalNodes // el acordeón o el panel final
-	acc     *stepaccordion.StepAccordion
+	content  *SignalNodes // el acordeón o el panel final
+	rendered bool         // true tras el primer Render(): al re-montar desde Deck, se crea un SignalNodes limpio
+	acc      *stepaccordion.StepAccordion
 	round   int // cuenta las reservas de esta pantalla: da a cada contenido su key
 
 	service *stepServicePicker
@@ -146,9 +147,8 @@ func newBookingFlow(caller router.Caller, zone time.Zone, ids model.IDGenerator,
 	return &BookingFlow{caller: caller, zone: zone, ids: ids, steps: steps, online: online}
 }
 
-// Init arma el acordeón y carga el paso 1. En la pantalla online, si la página
-// vuelve de la pasarela, muestra el resultado del pago (diagrama §8). Llamarla
-// de nuevo no hace nada.
+// Init prepara el contenedor; el paso 1 se carga al abrir la pantalla en Activate() (nunca antes de iniciar sesión).
+// En la pantalla online, si la página vuelve de la pasarela, muestra el resultado del pago (diagrama §8).
 func (f *BookingFlow) Init(_ Ctx) {
 	if f.content != nil {
 		return
@@ -160,11 +160,26 @@ func (f *BookingFlow) Init(_ Ctx) {
 			return
 		}
 	}
+}
+
+// Activate empieza una reserva fresca cada vez que la pantalla se muestra, leyendo servicios y profesionales actuales.
+func (f *BookingFlow) Activate() {
+	f.Init(nil)
 	f.restart()
 }
 
 func (f *BookingFlow) Render() *Element {
-	f.Init(nil)
+	// Deck desmonta la pantalla al salir y vuelve a llamar Render() al entrar: si ya se montó antes, una SignalNodes
+	// nueva evita reinsertar el árbol anterior (ya emparentado) en un Div nuevo; Activate() enseguida llena el paso 1.
+	if f.content == nil || f.rendered {
+		f.content = NewNodes()
+	}
+	f.rendered = true
+	if f.online {
+		if paymentID, status, ok := takeReturn(); ok {
+			f.showReturn(paymentID, status)
+		}
+	}
 	return Div().Set(clsFlowRoot.AsAttr()).BindChildren(f.content)
 }
 
@@ -357,11 +372,4 @@ func actionButton(label lang.Text, busy *SignalBool, run func()) *Element {
 		}
 		run()
 	})
-}
-
-// textField es una etiqueta con su <input> enlazado a value.
-func textField(label lang.Text, name, kind string, value *SignalString) *Element {
-	return Label().Set(clsFlowField.AsAttr()).
-		Text(lang.Translate(label).String()).
-		Child(Input(kind).Set(clsFlowInput.AsAttr()).Attr("name", name).Bind(value))
 }

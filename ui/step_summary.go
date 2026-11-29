@@ -87,13 +87,22 @@ func (s *stepSummaryCard) confirm() {
 			c.reservation = ab.Reservation{Id: reservationID()}
 			o := s.f.offer()
 			s.f.next(priceLabel(o.Price, o.Currency))
-		case err.Error() == ab.ErrSlotTaken.Error(): // M4 / N3 hora tomada
+		case errMatches(err, ab.ErrSlotTaken): // M4 / N3 hora tomada
 			s.f.acc.Reopen(stepSlot)
 			s.f.slot.notice.Set(lang.Translate(textTimeJustTaken).String())
-		case err.Error() == ab.ErrTooManyHolds.Error(): // N3 demasiadas retenciones
+		case errMatches(err, ab.ErrTooManyHolds): // N3 demasiadas retenciones
 			s.errMsg.Set(lang.Translate(textPendingPaymentHolds).String())
 		default:
 			s.errMsg.Set(err.Error())
 		}
 	})
+}
+
+// errMatches compara un error devuelto por el Caller (en memoria: "slot taken"; por RPC HTTP: "rpc: 409 slot taken")
+// contra el sentinela del dominio sin acoplar la UI al transporte.
+func errMatches(err, target error) bool {
+	if err == nil || target == nil {
+		return false
+	}
+	return fmt.Contains(err.Error(), target.Error())
 }

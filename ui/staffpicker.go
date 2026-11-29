@@ -94,6 +94,9 @@ func (p *staffPicker) onSelectChange(id string) {
 }
 
 func (p *staffPicker) render(selectName string) *Element {
+	// Deck desmonta y vuelve a montar la pantalla: reiniciar p.opts evita reinsertar <option> del montaje anterior.
+	p.opts = NewNodes()
+	p.rebuildOptions()
 	return Div().
 		Child(Label().Text("Profesional")).
 		Child(NewElement("select").Attr("name", selectName).BindChildren(p.opts).

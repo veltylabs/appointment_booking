@@ -20,6 +20,12 @@ type CatalogReader interface {
 	ServiceCard(tenantId, serviceId string) (name string, price float64, currency string, active bool, err error)
 }
 
+// ServiceOptionReader entrega los servicios activos del catálogo como {id, nombre} para elegirlos en el desplegable
+// de «Personal → Servicios». Es opcional: si CatalogReader lo implementa (service_catalog lo hace), se usa solo.
+type ServiceOptionReader interface {
+	ServiceOptions(tenantID string) ([]fmt.KeyValue, error)
+}
+
 // PatientDirectory es la parte de patient_directory que este módulo usa.
 // Ejemplo: id, name, phone, email, ok, err := p.FindPatient("t1", "12.345.678-5")
 type PatientDirectory interface {

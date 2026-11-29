@@ -34,9 +34,10 @@ func (c staffCaller) Call(op router.Operation, args model.Encodable, into model.
 // NewEmployeeServiceConfigView construye el Presenter de los servicios que realiza un profesional.
 //
 // Ejemplo: p := appointmentbooking.NewEmployeeServiceConfigView(caller, staffId)
-func NewEmployeeServiceConfigView(caller router.Caller, staffId string) view.Presenter {
+func NewEmployeeServiceConfigView(caller router.Caller, staffId string, opts ...view.Option) view.Presenter {
 	lister := view.NewCallerLister(view.NewRecords().Caller(staffCaller{Caller: caller, staffId: staffId}),
 		view.Ops{Module: ModelName, Page: view.Page{First: view.All}},
 		func() model.TableSlice { return &EmployeeServiceConfigList{} })
-	return view.New(lister, &EmployeeServiceConfig{}, view.WithTitle("Services"))
+	allOpts := append([]view.Option{view.WithTitle("Services")}, opts...)
+	return view.New(lister, &EmployeeServiceConfig{}, allOpts...)
 }

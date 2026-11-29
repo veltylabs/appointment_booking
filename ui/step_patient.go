@@ -1,7 +1,10 @@
 package ui
 
 import (
+	ab "github.com/veltylabs/appointment_booking"
+	"webtyp.com/form"
 	"webtyp.com/lang"
+	"webtyp.com/model"
 	"webtyp.com/view"
 
 	. "webtyp.com/dom"
@@ -13,32 +16,61 @@ import (
 type guest struct{ document, name, phone, email string }
 
 // stepPatientForm es el paso 4. Mesón: el PatientStep que pasó la app (buscar o registrar al paciente). Online: el
-// paciente escribe sus datos, que viajan con la reserva online. La reserva se crea en el resumen (paso 5).
+// paciente escribe sus datos con form.New sobre OnlineReservation (UI_CONSISTENCY D5/D8). La reserva se crea en el
+// resumen (paso 5).
 type stepPatientForm struct {
 	Element
-	f      *BookingFlow
-	errMsg *SignalString
-
-	documentNumber, name, phone, email *SignalString
+	f          *BookingFlow
+	errMsg     *SignalString
+	onlineForm *form.Form
 }
 
 func newStepPatientForm(f *BookingFlow) *stepPatientForm {
-	return &stepPatientForm{
-		f: f, errMsg: NewString(""),
-		documentNumber: NewString(""), name: NewString(""), phone: NewString(""), email: NewString(""),
-	}
+	return &stepPatientForm{f: f, errMsg: NewString("")}
 }
 
 func (s *stepPatientForm) Render() *Element {
 	if s.f.online {
-		return stepBox().Child(
-			errorLine(s.errMsg),
-			textField(textRut, "doc", "text", s.documentNumber),
-			textField(textFullName, "name", "text", s.name),
-			textField(textEmail, "email", "email", s.email),
-			textField(textPhone, "phone", "tel", s.phone),
-			Div().Set(clsFlowActions.AsAttr()).Child(actionButton(textContinue, nil, s.continueOnline)),
-		)
+		if s.onlineForm == nil {
+			f, err := form.New(
+				"online-patient",
+				&ab.OnlineReservation{},
+				s.f.ids,
+				form.ShowField(
+					ab.OnlineReservation_.DocumentNumber,
+					ab.OnlineReservation_.Name,
+					ab.OnlineReservation_.Email,
+					ab.OnlineReservation_.Phone,
+				),
+			)
+			if err != nil {
+				s.errMsg.Set(err.Error())
+				return stepBox().Child(errorLine(s.errMsg))
+			}
+			f.SubmitLabel(lang.Translate(textContinue).String()).
+				NoResetOnSuccess().
+				OnSubmit(func(rec model.Fielder, done func(error)) {
+					r, ok := rec.(*ab.OnlineReservation)
+					if !ok || r.DocumentNumber == "" || r.Name == "" {
+						err := lang.Translate(textDocumentAndNameRequired)
+						s.errMsg.Set(err.String())
+						done(nil)
+						return
+					}
+					s.errMsg.Set("")
+					s.f.choice.guest = guest{
+						document: r.DocumentNumber,
+						name:     r.Name,
+						phone:    r.Phone,
+						email:    r.Email,
+					}
+					s.f.choice.patientName = r.Name
+					done(nil)
+					s.f.next(r.Name)
+				})
+			s.onlineForm = f
+		}
+		return stepBox().Child(errorLine(s.errMsg), s.onlineForm)
 	}
 	if s.f.steps.Patient != nil {
 		box := stepBox().Child(s.f.steps.Patient.Render(s.choose))
@@ -78,17 +110,4 @@ func (s *stepPatientForm) show() {
 func (s *stepPatientForm) choose(id, name string) {
 	s.f.choice.patientID, s.f.choice.patientName = id, name
 	s.f.next(name)
-}
-
-// continueOnline valida el formulario y avanza: la ficha se resuelve al crear la reserva online (N1, N2).
-func (s *stepPatientForm) continueOnline() {
-	s.errMsg.Set("")
-	g := guest{document: s.documentNumber.Get(), name: s.name.Get(), phone: s.phone.Get(), email: s.email.Get()}
-	if g.document == "" || g.name == "" {
-		s.errMsg.Set(lang.Translate(textDocumentAndNameRequired).String())
-		return
-	}
-	s.f.choice.guest = g
-	s.f.choice.patientName = g.name
-	s.f.next(g.name)
 }

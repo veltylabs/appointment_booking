@@ -54,3 +54,21 @@ func (f *BookingFlow) RenderCSS() *css.Stylesheet {
 		Part(PartFlowFinal, style.Stack(style.Space3), style.As(style.Panel), style.Pad(style.Space4)).
 		Stylesheet()
 }
+
+// RenderCSS es el estilo de la pantalla «Reservas» del mesón.
+func (v *ReservationsView) RenderCSS() *css.Stylesheet {
+	return style.For(v).
+		Root(style.Stack(style.Space4), style.Pad(style.Space4), style.KeepSize()).
+		Part(PartResToolbar, style.Row(style.Space3), style.CenterContent()).
+		Part(PartResList, style.Stack(style.Space2)).
+		Part(PartResRow, style.Row(style.Space3), style.CenterContent(), style.As(style.Panel), style.Pad(style.Space3)).
+		Part(PartResInfo, style.Stack(style.Space1), style.Grow()).
+		Part(PartResTime, style.FontWeight(style.WeightBold)).
+		Part(PartResMeta, style.FontSize(style.TextSm)).
+		Part(PartResStatus, style.FontSize(style.TextSm), style.FontWeight(style.WeightBold)).
+		Part(PartResActions, style.Row(style.Space2)).
+		Part(PartResAction, style.Button(style.Subtle)).
+		Part(PartResEmpty, style.FontSize(style.TextSm)).
+		Part(PartResError, style.As(style.DangerWash), style.FontSize(style.TextSm)).
+		Stylesheet()
+}

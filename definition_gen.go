@@ -3,36 +3,40 @@
 package appointmentbooking
 
 import (
-	"webtyp.com/model"
-	"webtyp.com/orm"
 	"webtyp.com/crud"
 	"webtyp.com/fmt"
+	"webtyp.com/model"
+	"webtyp.com/orm"
 	"webtyp.com/storage"
 	"webtyp.com/time"
 )
 
 type EmployeeServiceConfig struct {
-	Id string
-	TenantId string
-	StaffId string
-	ServiceId string
-	DurationMin int64
-	BufferMin int64
-	PriceOverride float64
+	Id              string
+	TenantId        string
+	StaffId         string
+	ServiceId       string
+	DurationMin     int64
+	BufferMin       int64
+	PriceOverride   float64
 	PaymentRequired bool
-	IsActive bool
+	IsActive        bool
 }
 
 func (m *EmployeeServiceConfig) ModelName() string { return "employee_service_config" }
 
 func (m *EmployeeServiceConfig) Schema() []model.Field { return EmployeeServiceConfigModel.Fields }
 
-func (m *EmployeeServiceConfig) Pointers() []any { return []any{&m.Id, &m.TenantId, &m.StaffId, &m.ServiceId, &m.DurationMin, &m.BufferMin, &m.PriceOverride, &m.PaymentRequired, &m.IsActive} }
+func (m *EmployeeServiceConfig) Pointers() []any {
+	return []any{&m.Id, &m.TenantId, &m.StaffId, &m.ServiceId, &m.DurationMin, &m.BufferMin, &m.PriceOverride, &m.PaymentRequired, &m.IsActive}
+}
 
 func (m *EmployeeServiceConfig) IsNil() bool { return m == nil }
 
 func (m *EmployeeServiceConfig) EncodeFields(w model.FieldWriter) {
-	if m.Id != "" { w.String("id", m.Id) }
+	if m.Id != "" {
+		w.String("id", m.Id)
+	}
 	w.String("tenant_id", m.TenantId)
 	w.String("staff_id", m.StaffId)
 	w.String("service_id", m.ServiceId)
@@ -44,23 +48,45 @@ func (m *EmployeeServiceConfig) EncodeFields(w model.FieldWriter) {
 }
 
 func (m *EmployeeServiceConfig) DecodeFields(r model.FieldReader) {
-	if v, ok := r.String("id"); ok { m.Id = v }
-	if v, ok := r.String("tenant_id"); ok { m.TenantId = v }
-	if v, ok := r.String("staff_id"); ok { m.StaffId = v }
-	if v, ok := r.String("service_id"); ok { m.ServiceId = v }
-	if v, ok := r.Int("duration_min"); ok { m.DurationMin = v }
-	if v, ok := r.Int("buffer_min"); ok { m.BufferMin = v }
-	if v, ok := r.Float("price_override"); ok { m.PriceOverride = v }
-	if v, ok := r.Bool("payment_required"); ok { m.PaymentRequired = v }
-	if v, ok := r.Bool("is_active"); ok { m.IsActive = v }
+	if v, ok := r.String("id"); ok {
+		m.Id = v
+	}
+	if v, ok := r.String("tenant_id"); ok {
+		m.TenantId = v
+	}
+	if v, ok := r.String("staff_id"); ok {
+		m.StaffId = v
+	}
+	if v, ok := r.String("service_id"); ok {
+		m.ServiceId = v
+	}
+	if v, ok := r.Int("duration_min"); ok {
+		m.DurationMin = v
+	}
+	if v, ok := r.Int("buffer_min"); ok {
+		m.BufferMin = v
+	}
+	if v, ok := r.Float("price_override"); ok {
+		m.PriceOverride = v
+	}
+	if v, ok := r.Bool("payment_required"); ok {
+		m.PaymentRequired = v
+	}
+	if v, ok := r.Bool("is_active"); ok {
+		m.IsActive = v
+	}
 }
 
 type EmployeeServiceConfigList []*EmployeeServiceConfig
 
-func (s *EmployeeServiceConfigList) Len() int             { return len(*s) }
+func (s *EmployeeServiceConfigList) Len() int               { return len(*s) }
 func (s *EmployeeServiceConfigList) At(i int) model.Fielder { return (*s)[i] }
-func (s *EmployeeServiceConfigList) Append() model.Fielder  { v := &EmployeeServiceConfig{}; *s = append(*s, v); return v }
-func (s *EmployeeServiceConfigList) IsNil() bool          { return s == nil }
+func (s *EmployeeServiceConfigList) Append() model.Fielder {
+	v := &EmployeeServiceConfig{}
+	*s = append(*s, v)
+	return v
+}
+func (s *EmployeeServiceConfigList) IsNil() bool                      { return s == nil }
 func (s *EmployeeServiceConfigList) EncodeFields(_ model.FieldWriter) {}
 func (s *EmployeeServiceConfigList) DecodeFields(_ model.FieldReader) {}
 
@@ -76,25 +102,25 @@ func (m *EmployeeServiceConfig) Item() model.Item {
 }
 
 var EmployeeServiceConfig_ = struct {
-	Id string
-	TenantId string
-	StaffId string
-	ServiceId string
-	DurationMin string
-	BufferMin string
-	PriceOverride string
+	Id              string
+	TenantId        string
+	StaffId         string
+	ServiceId       string
+	DurationMin     string
+	BufferMin       string
+	PriceOverride   string
 	PaymentRequired string
-	IsActive string
+	IsActive        string
 }{
-	Id: "id",
-	TenantId: "tenant_id",
-	StaffId: "staff_id",
-	ServiceId: "service_id",
-	DurationMin: "duration_min",
-	BufferMin: "buffer_min",
-	PriceOverride: "price_override",
+	Id:              "id",
+	TenantId:        "tenant_id",
+	StaffId:         "staff_id",
+	ServiceId:       "service_id",
+	DurationMin:     "duration_min",
+	BufferMin:       "buffer_min",
+	PriceOverride:   "price_override",
 	PaymentRequired: "payment_required",
-	IsActive: "is_active",
+	IsActive:        "is_active",
 }
 
 func ReadOneEmployeeServiceConfig(qb *orm.QB, model *EmployeeServiceConfig) (*EmployeeServiceConfig, error) {
@@ -115,10 +141,10 @@ func ReadAllEmployeeServiceConfig(qb *orm.QB) (EmployeeServiceConfigList, error)
 }
 
 type WorkCalendarConfig struct {
-	Id string
-	TenantId string
-	StaffId string
-	IsActive bool
+	Id                string
+	TenantId          string
+	StaffId           string
+	IsActive          bool
 	MaxOverbookPerDay int64
 }
 
@@ -126,32 +152,52 @@ func (m *WorkCalendarConfig) ModelName() string { return "work_calendar_config" 
 
 func (m *WorkCalendarConfig) Schema() []model.Field { return WorkCalendarConfigModel.Fields }
 
-func (m *WorkCalendarConfig) Pointers() []any { return []any{&m.Id, &m.TenantId, &m.StaffId, &m.IsActive, &m.MaxOverbookPerDay} }
+func (m *WorkCalendarConfig) Pointers() []any {
+	return []any{&m.Id, &m.TenantId, &m.StaffId, &m.IsActive, &m.MaxOverbookPerDay}
+}
 
 func (m *WorkCalendarConfig) IsNil() bool { return m == nil }
 
 func (m *WorkCalendarConfig) EncodeFields(w model.FieldWriter) {
-	if m.Id != "" { w.String("id", m.Id) }
+	if m.Id != "" {
+		w.String("id", m.Id)
+	}
 	w.String("tenant_id", m.TenantId)
 	w.String("staff_id", m.StaffId)
 	w.Bool("is_active", m.IsActive)
-	if m.MaxOverbookPerDay != 0 { w.Int("max_overbook_per_day", m.MaxOverbookPerDay) }
+	if m.MaxOverbookPerDay != 0 {
+		w.Int("max_overbook_per_day", m.MaxOverbookPerDay)
+	}
 }
 
 func (m *WorkCalendarConfig) DecodeFields(r model.FieldReader) {
-	if v, ok := r.String("id"); ok { m.Id = v }
-	if v, ok := r.String("tenant_id"); ok { m.TenantId = v }
-	if v, ok := r.String("staff_id"); ok { m.StaffId = v }
-	if v, ok := r.Bool("is_active"); ok { m.IsActive = v }
-	if v, ok := r.Int("max_overbook_per_day"); ok { m.MaxOverbookPerDay = v }
+	if v, ok := r.String("id"); ok {
+		m.Id = v
+	}
+	if v, ok := r.String("tenant_id"); ok {
+		m.TenantId = v
+	}
+	if v, ok := r.String("staff_id"); ok {
+		m.StaffId = v
+	}
+	if v, ok := r.Bool("is_active"); ok {
+		m.IsActive = v
+	}
+	if v, ok := r.Int("max_overbook_per_day"); ok {
+		m.MaxOverbookPerDay = v
+	}
 }
 
 type WorkCalendarConfigList []*WorkCalendarConfig
 
-func (s *WorkCalendarConfigList) Len() int             { return len(*s) }
+func (s *WorkCalendarConfigList) Len() int               { return len(*s) }
 func (s *WorkCalendarConfigList) At(i int) model.Fielder { return (*s)[i] }
-func (s *WorkCalendarConfigList) Append() model.Fielder  { v := &WorkCalendarConfig{}; *s = append(*s, v); return v }
-func (s *WorkCalendarConfigList) IsNil() bool          { return s == nil }
+func (s *WorkCalendarConfigList) Append() model.Fielder {
+	v := &WorkCalendarConfig{}
+	*s = append(*s, v)
+	return v
+}
+func (s *WorkCalendarConfigList) IsNil() bool                      { return s == nil }
 func (s *WorkCalendarConfigList) EncodeFields(_ model.FieldWriter) {}
 func (s *WorkCalendarConfigList) DecodeFields(_ model.FieldReader) {}
 
@@ -163,16 +209,16 @@ func (*WorkCalendarConfig) Allow() model.Action     { return WorkCalendarConfigM
 func (*WorkCalendarConfigList) Allow() model.Action { return WorkCalendarConfigModel.Allow }
 
 var WorkCalendarConfig_ = struct {
-	Id string
-	TenantId string
-	StaffId string
-	IsActive string
+	Id                string
+	TenantId          string
+	StaffId           string
+	IsActive          string
 	MaxOverbookPerDay string
 }{
-	Id: "id",
-	TenantId: "tenant_id",
-	StaffId: "staff_id",
-	IsActive: "is_active",
+	Id:                "id",
+	TenantId:          "tenant_id",
+	StaffId:           "staff_id",
+	IsActive:          "is_active",
 	MaxOverbookPerDay: "max_overbook_per_day",
 }
 
@@ -194,52 +240,84 @@ func ReadAllWorkCalendarConfig(qb *orm.QB) (WorkCalendarConfigList, error) {
 }
 
 type WorkCalendarBlock struct {
-	Id string
-	TenantId string
-	StaffId string
-	DayOfWeek int64
+	Id           string
+	TenantId     string
+	StaffId      string
+	DayOfWeek    int64
 	SpecificDate time.Unix
-	StartMin int64
-	EndMin int64
-	IsActive bool
+	StartMin     int64
+	EndMin       int64
+	IsActive     bool
 }
 
 func (m *WorkCalendarBlock) ModelName() string { return "work_calendar_block" }
 
 func (m *WorkCalendarBlock) Schema() []model.Field { return WorkCalendarBlockModel.Fields }
 
-func (m *WorkCalendarBlock) Pointers() []any { return []any{&m.Id, &m.TenantId, &m.StaffId, &m.DayOfWeek, (*int64)(&m.SpecificDate), &m.StartMin, &m.EndMin, &m.IsActive} }
+func (m *WorkCalendarBlock) Pointers() []any {
+	return []any{&m.Id, &m.TenantId, &m.StaffId, &m.DayOfWeek, (*int64)(&m.SpecificDate), &m.StartMin, &m.EndMin, &m.IsActive}
+}
 
 func (m *WorkCalendarBlock) IsNil() bool { return m == nil }
 
 func (m *WorkCalendarBlock) EncodeFields(w model.FieldWriter) {
-	if m.Id != "" { w.String("id", m.Id) }
+	if m.Id != "" {
+		w.String("id", m.Id)
+	}
 	w.String("tenant_id", m.TenantId)
 	w.String("staff_id", m.StaffId)
-	if m.DayOfWeek != 0 { w.Int("day_of_week", m.DayOfWeek) }
-	if m.SpecificDate != 0 { w.Int("specific_date", int64(m.SpecificDate)) }
-	if m.StartMin != 0 { w.Int("start_min", m.StartMin) }
+	if m.DayOfWeek != 0 {
+		w.Int("day_of_week", m.DayOfWeek)
+	}
+	if m.SpecificDate != 0 {
+		w.Int("specific_date", int64(m.SpecificDate))
+	}
+	if m.StartMin != 0 {
+		w.Int("start_min", m.StartMin)
+	}
 	w.Int("end_min", m.EndMin)
-	if m.IsActive { w.Bool("is_active", m.IsActive) }
+	if m.IsActive {
+		w.Bool("is_active", m.IsActive)
+	}
 }
 
 func (m *WorkCalendarBlock) DecodeFields(r model.FieldReader) {
-	if v, ok := r.String("id"); ok { m.Id = v }
-	if v, ok := r.String("tenant_id"); ok { m.TenantId = v }
-	if v, ok := r.String("staff_id"); ok { m.StaffId = v }
-	if v, ok := r.Int("day_of_week"); ok { m.DayOfWeek = v }
-	if v, ok := r.Int("specific_date"); ok { m.SpecificDate = time.Unix(v) }
-	if v, ok := r.Int("start_min"); ok { m.StartMin = v }
-	if v, ok := r.Int("end_min"); ok { m.EndMin = v }
-	if v, ok := r.Bool("is_active"); ok { m.IsActive = v }
+	if v, ok := r.String("id"); ok {
+		m.Id = v
+	}
+	if v, ok := r.String("tenant_id"); ok {
+		m.TenantId = v
+	}
+	if v, ok := r.String("staff_id"); ok {
+		m.StaffId = v
+	}
+	if v, ok := r.Int("day_of_week"); ok {
+		m.DayOfWeek = v
+	}
+	if v, ok := r.Int("specific_date"); ok {
+		m.SpecificDate = time.Unix(v)
+	}
+	if v, ok := r.Int("start_min"); ok {
+		m.StartMin = v
+	}
+	if v, ok := r.Int("end_min"); ok {
+		m.EndMin = v
+	}
+	if v, ok := r.Bool("is_active"); ok {
+		m.IsActive = v
+	}
 }
 
 type WorkCalendarBlockList []*WorkCalendarBlock
 
-func (s *WorkCalendarBlockList) Len() int             { return len(*s) }
+func (s *WorkCalendarBlockList) Len() int               { return len(*s) }
 func (s *WorkCalendarBlockList) At(i int) model.Fielder { return (*s)[i] }
-func (s *WorkCalendarBlockList) Append() model.Fielder  { v := &WorkCalendarBlock{}; *s = append(*s, v); return v }
-func (s *WorkCalendarBlockList) IsNil() bool          { return s == nil }
+func (s *WorkCalendarBlockList) Append() model.Fielder {
+	v := &WorkCalendarBlock{}
+	*s = append(*s, v)
+	return v
+}
+func (s *WorkCalendarBlockList) IsNil() bool                      { return s == nil }
 func (s *WorkCalendarBlockList) EncodeFields(_ model.FieldWriter) {}
 func (s *WorkCalendarBlockList) DecodeFields(_ model.FieldReader) {}
 
@@ -251,23 +329,23 @@ func (*WorkCalendarBlock) Allow() model.Action     { return WorkCalendarBlockMod
 func (*WorkCalendarBlockList) Allow() model.Action { return WorkCalendarBlockModel.Allow }
 
 var WorkCalendarBlock_ = struct {
-	Id string
-	TenantId string
-	StaffId string
-	DayOfWeek string
+	Id           string
+	TenantId     string
+	StaffId      string
+	DayOfWeek    string
 	SpecificDate string
-	StartMin string
-	EndMin string
-	IsActive string
+	StartMin     string
+	EndMin       string
+	IsActive     string
 }{
-	Id: "id",
-	TenantId: "tenant_id",
-	StaffId: "staff_id",
-	DayOfWeek: "day_of_week",
+	Id:           "id",
+	TenantId:     "tenant_id",
+	StaffId:      "staff_id",
+	DayOfWeek:    "day_of_week",
 	SpecificDate: "specific_date",
-	StartMin: "start_min",
-	EndMin: "end_min",
-	IsActive: "is_active",
+	StartMin:     "start_min",
+	EndMin:       "end_min",
+	IsActive:     "is_active",
 }
 
 func ReadOneWorkCalendarBlock(qb *orm.QB, model *WorkCalendarBlock) (*WorkCalendarBlock, error) {
@@ -288,26 +366,30 @@ func ReadAllWorkCalendarBlock(qb *orm.QB) (WorkCalendarBlockList, error) {
 }
 
 type WorkCalendarException struct {
-	Id string
-	TenantId string
-	StaffId string
-	SpecificDate time.Unix
+	Id            string
+	TenantId      string
+	StaffId       string
+	SpecificDate  time.Unix
 	ExceptionType string
-	StartTime int64
-	EndTime int64
-	Notes string
+	StartTime     int64
+	EndTime       int64
+	Notes         string
 }
 
 func (m *WorkCalendarException) ModelName() string { return "work_calendar_exception" }
 
 func (m *WorkCalendarException) Schema() []model.Field { return WorkCalendarExceptionModel.Fields }
 
-func (m *WorkCalendarException) Pointers() []any { return []any{&m.Id, &m.TenantId, &m.StaffId, (*int64)(&m.SpecificDate), &m.ExceptionType, &m.StartTime, &m.EndTime, &m.Notes} }
+func (m *WorkCalendarException) Pointers() []any {
+	return []any{&m.Id, &m.TenantId, &m.StaffId, (*int64)(&m.SpecificDate), &m.ExceptionType, &m.StartTime, &m.EndTime, &m.Notes}
+}
 
 func (m *WorkCalendarException) IsNil() bool { return m == nil }
 
 func (m *WorkCalendarException) EncodeFields(w model.FieldWriter) {
-	if m.Id != "" { w.String("id", m.Id) }
+	if m.Id != "" {
+		w.String("id", m.Id)
+	}
 	w.String("tenant_id", m.TenantId)
 	w.String("staff_id", m.StaffId)
 	w.Int("specific_date", int64(m.SpecificDate))
@@ -318,22 +400,42 @@ func (m *WorkCalendarException) EncodeFields(w model.FieldWriter) {
 }
 
 func (m *WorkCalendarException) DecodeFields(r model.FieldReader) {
-	if v, ok := r.String("id"); ok { m.Id = v }
-	if v, ok := r.String("tenant_id"); ok { m.TenantId = v }
-	if v, ok := r.String("staff_id"); ok { m.StaffId = v }
-	if v, ok := r.Int("specific_date"); ok { m.SpecificDate = time.Unix(v) }
-	if v, ok := r.String("exception_type"); ok { m.ExceptionType = v }
-	if v, ok := r.Int("start_time"); ok { m.StartTime = v }
-	if v, ok := r.Int("end_time"); ok { m.EndTime = v }
-	if v, ok := r.String("notes"); ok { m.Notes = v }
+	if v, ok := r.String("id"); ok {
+		m.Id = v
+	}
+	if v, ok := r.String("tenant_id"); ok {
+		m.TenantId = v
+	}
+	if v, ok := r.String("staff_id"); ok {
+		m.StaffId = v
+	}
+	if v, ok := r.Int("specific_date"); ok {
+		m.SpecificDate = time.Unix(v)
+	}
+	if v, ok := r.String("exception_type"); ok {
+		m.ExceptionType = v
+	}
+	if v, ok := r.Int("start_time"); ok {
+		m.StartTime = v
+	}
+	if v, ok := r.Int("end_time"); ok {
+		m.EndTime = v
+	}
+	if v, ok := r.String("notes"); ok {
+		m.Notes = v
+	}
 }
 
 type WorkCalendarExceptionList []*WorkCalendarException
 
-func (s *WorkCalendarExceptionList) Len() int             { return len(*s) }
+func (s *WorkCalendarExceptionList) Len() int               { return len(*s) }
 func (s *WorkCalendarExceptionList) At(i int) model.Fielder { return (*s)[i] }
-func (s *WorkCalendarExceptionList) Append() model.Fielder  { v := &WorkCalendarException{}; *s = append(*s, v); return v }
-func (s *WorkCalendarExceptionList) IsNil() bool          { return s == nil }
+func (s *WorkCalendarExceptionList) Append() model.Fielder {
+	v := &WorkCalendarException{}
+	*s = append(*s, v)
+	return v
+}
+func (s *WorkCalendarExceptionList) IsNil() bool                      { return s == nil }
 func (s *WorkCalendarExceptionList) EncodeFields(_ model.FieldWriter) {}
 func (s *WorkCalendarExceptionList) DecodeFields(_ model.FieldReader) {}
 
@@ -345,23 +447,23 @@ func (*WorkCalendarException) Allow() model.Action     { return WorkCalendarExce
 func (*WorkCalendarExceptionList) Allow() model.Action { return WorkCalendarExceptionModel.Allow }
 
 var WorkCalendarException_ = struct {
-	Id string
-	TenantId string
-	StaffId string
-	SpecificDate string
+	Id            string
+	TenantId      string
+	StaffId       string
+	SpecificDate  string
 	ExceptionType string
-	StartTime string
-	EndTime string
-	Notes string
+	StartTime     string
+	EndTime       string
+	Notes         string
 }{
-	Id: "id",
-	TenantId: "tenant_id",
-	StaffId: "staff_id",
-	SpecificDate: "specific_date",
+	Id:            "id",
+	TenantId:      "tenant_id",
+	StaffId:       "staff_id",
+	SpecificDate:  "specific_date",
 	ExceptionType: "exception_type",
-	StartTime: "start_time",
-	EndTime: "end_time",
-	Notes: "notes",
+	StartTime:     "start_time",
+	EndTime:       "end_time",
+	Notes:         "notes",
 }
 
 func ReadOneWorkCalendarException(qb *orm.QB, model *WorkCalendarException) (*WorkCalendarException, error) {
@@ -382,94 +484,174 @@ func ReadAllWorkCalendarException(qb *orm.QB) (WorkCalendarExceptionList, error)
 }
 
 type Reservation struct {
-	Id string
-	TenantId string
-	ClientId string
-	CreatorUserId string
+	Id                      string
+	TenantId                string
+	ClientId                string
+	CreatorUserId           string
 	EmployeeServiceConfigId string
-	StaffIdsnapshot string
-	ServiceIdsnapshot string
-	DurationMinSnapshot int64
-	PriceSnapshot float64
-	CurrencySnapshot string
-	ReservationTime int64
-	Status string
-	Origin string
-	RescheduledFromId string
-	StatusBeforeConflict string
-	PaymentId string
-	HoldUntil time.Unix
-	Notes string
-	Overbooked bool
-	UpdatedAt time.Nano
-	UpdatedBy string
-	Revision int64
+	StaffIdsnapshot         string
+	ServiceIdsnapshot       string
+	DurationMinSnapshot     int64
+	PriceSnapshot           float64
+	CurrencySnapshot        string
+	ReservationTime         int64
+	Status                  string
+	Origin                  string
+	RescheduledFromId       string
+	StatusBeforeConflict    string
+	PaymentId               string
+	HoldUntil               time.Unix
+	Notes                   string
+	Overbooked              bool
+	UpdatedAt               time.Nano
+	UpdatedBy               string
+	Revision                int64
 }
 
 func (m *Reservation) ModelName() string { return "reservation" }
 
 func (m *Reservation) Schema() []model.Field { return ReservationModel.Fields }
 
-func (m *Reservation) Pointers() []any { return []any{&m.Id, &m.TenantId, &m.ClientId, &m.CreatorUserId, &m.EmployeeServiceConfigId, &m.StaffIdsnapshot, &m.ServiceIdsnapshot, &m.DurationMinSnapshot, &m.PriceSnapshot, &m.CurrencySnapshot, &m.ReservationTime, &m.Status, &m.Origin, &m.RescheduledFromId, &m.StatusBeforeConflict, &m.PaymentId, (*int64)(&m.HoldUntil), &m.Notes, &m.Overbooked, (*int64)(&m.UpdatedAt), &m.UpdatedBy, &m.Revision} }
+func (m *Reservation) Pointers() []any {
+	return []any{&m.Id, &m.TenantId, &m.ClientId, &m.CreatorUserId, &m.EmployeeServiceConfigId, &m.StaffIdsnapshot, &m.ServiceIdsnapshot, &m.DurationMinSnapshot, &m.PriceSnapshot, &m.CurrencySnapshot, &m.ReservationTime, &m.Status, &m.Origin, &m.RescheduledFromId, &m.StatusBeforeConflict, &m.PaymentId, (*int64)(&m.HoldUntil), &m.Notes, &m.Overbooked, (*int64)(&m.UpdatedAt), &m.UpdatedBy, &m.Revision}
+}
 
 func (m *Reservation) IsNil() bool { return m == nil }
 
 func (m *Reservation) EncodeFields(w model.FieldWriter) {
-	if m.Id != "" { w.String("id", m.Id) }
+	if m.Id != "" {
+		w.String("id", m.Id)
+	}
 	w.String("tenant_id", m.TenantId)
 	w.String("client_id", m.ClientId)
-	if m.CreatorUserId != "" { w.String("creator_user_id", m.CreatorUserId) }
+	if m.CreatorUserId != "" {
+		w.String("creator_user_id", m.CreatorUserId)
+	}
 	w.String("employee_service_config_id", m.EmployeeServiceConfigId)
-	if m.StaffIdsnapshot != "" { w.String("staff_idsnapshot", m.StaffIdsnapshot) }
-	if m.ServiceIdsnapshot != "" { w.String("service_idsnapshot", m.ServiceIdsnapshot) }
-	if m.DurationMinSnapshot != 0 { w.Int("duration_min_snapshot", m.DurationMinSnapshot) }
-	if m.PriceSnapshot != 0 { w.Float("price_snapshot", m.PriceSnapshot) }
-	if m.CurrencySnapshot != "" { w.String("currency_snapshot", m.CurrencySnapshot) }
+	if m.StaffIdsnapshot != "" {
+		w.String("staff_idsnapshot", m.StaffIdsnapshot)
+	}
+	if m.ServiceIdsnapshot != "" {
+		w.String("service_idsnapshot", m.ServiceIdsnapshot)
+	}
+	if m.DurationMinSnapshot != 0 {
+		w.Int("duration_min_snapshot", m.DurationMinSnapshot)
+	}
+	if m.PriceSnapshot != 0 {
+		w.Float("price_snapshot", m.PriceSnapshot)
+	}
+	if m.CurrencySnapshot != "" {
+		w.String("currency_snapshot", m.CurrencySnapshot)
+	}
 	w.Int("reservation_time", m.ReservationTime)
-	if m.Status != "" { w.String("status", m.Status) }
-	if m.Origin != "" { w.String("origin", m.Origin) }
-	if m.RescheduledFromId != "" { w.String("rescheduled_from_id", m.RescheduledFromId) }
-	if m.StatusBeforeConflict != "" { w.String("status_before_conflict", m.StatusBeforeConflict) }
-	if m.PaymentId != "" { w.String("payment_id", m.PaymentId) }
-	if m.HoldUntil != 0 { w.Int("hold_until", int64(m.HoldUntil)) }
-	if m.Notes != "" { w.String("notes", m.Notes) }
+	if m.Status != "" {
+		w.String("status", m.Status)
+	}
+	if m.Origin != "" {
+		w.String("origin", m.Origin)
+	}
+	if m.RescheduledFromId != "" {
+		w.String("rescheduled_from_id", m.RescheduledFromId)
+	}
+	if m.StatusBeforeConflict != "" {
+		w.String("status_before_conflict", m.StatusBeforeConflict)
+	}
+	if m.PaymentId != "" {
+		w.String("payment_id", m.PaymentId)
+	}
+	if m.HoldUntil != 0 {
+		w.Int("hold_until", int64(m.HoldUntil))
+	}
+	if m.Notes != "" {
+		w.String("notes", m.Notes)
+	}
 	w.Bool("overbooked", m.Overbooked)
-	if m.UpdatedAt != 0 { w.Int("updated_at", int64(m.UpdatedAt)) }
-	if m.UpdatedBy != "" { w.String("updated_by", m.UpdatedBy) }
-	if m.Revision != 0 { w.Int("revision", m.Revision) }
+	if m.UpdatedAt != 0 {
+		w.Int("updated_at", int64(m.UpdatedAt))
+	}
+	if m.UpdatedBy != "" {
+		w.String("updated_by", m.UpdatedBy)
+	}
+	if m.Revision != 0 {
+		w.Int("revision", m.Revision)
+	}
 }
 
 func (m *Reservation) DecodeFields(r model.FieldReader) {
-	if v, ok := r.String("id"); ok { m.Id = v }
-	if v, ok := r.String("tenant_id"); ok { m.TenantId = v }
-	if v, ok := r.String("client_id"); ok { m.ClientId = v }
-	if v, ok := r.String("creator_user_id"); ok { m.CreatorUserId = v }
-	if v, ok := r.String("employee_service_config_id"); ok { m.EmployeeServiceConfigId = v }
-	if v, ok := r.String("staff_idsnapshot"); ok { m.StaffIdsnapshot = v }
-	if v, ok := r.String("service_idsnapshot"); ok { m.ServiceIdsnapshot = v }
-	if v, ok := r.Int("duration_min_snapshot"); ok { m.DurationMinSnapshot = v }
-	if v, ok := r.Float("price_snapshot"); ok { m.PriceSnapshot = v }
-	if v, ok := r.String("currency_snapshot"); ok { m.CurrencySnapshot = v }
-	if v, ok := r.Int("reservation_time"); ok { m.ReservationTime = v }
-	if v, ok := r.String("status"); ok { m.Status = v }
-	if v, ok := r.String("origin"); ok { m.Origin = v }
-	if v, ok := r.String("rescheduled_from_id"); ok { m.RescheduledFromId = v }
-	if v, ok := r.String("status_before_conflict"); ok { m.StatusBeforeConflict = v }
-	if v, ok := r.String("payment_id"); ok { m.PaymentId = v }
-	if v, ok := r.Int("hold_until"); ok { m.HoldUntil = time.Unix(v) }
-	if v, ok := r.String("notes"); ok { m.Notes = v }
-	if v, ok := r.Bool("overbooked"); ok { m.Overbooked = v }
-	if v, ok := r.Int("updated_at"); ok { m.UpdatedAt = time.Nano(v) }
-	if v, ok := r.String("updated_by"); ok { m.UpdatedBy = v }
-	if v, ok := r.Int("revision"); ok { m.Revision = v }
+	if v, ok := r.String("id"); ok {
+		m.Id = v
+	}
+	if v, ok := r.String("tenant_id"); ok {
+		m.TenantId = v
+	}
+	if v, ok := r.String("client_id"); ok {
+		m.ClientId = v
+	}
+	if v, ok := r.String("creator_user_id"); ok {
+		m.CreatorUserId = v
+	}
+	if v, ok := r.String("employee_service_config_id"); ok {
+		m.EmployeeServiceConfigId = v
+	}
+	if v, ok := r.String("staff_idsnapshot"); ok {
+		m.StaffIdsnapshot = v
+	}
+	if v, ok := r.String("service_idsnapshot"); ok {
+		m.ServiceIdsnapshot = v
+	}
+	if v, ok := r.Int("duration_min_snapshot"); ok {
+		m.DurationMinSnapshot = v
+	}
+	if v, ok := r.Float("price_snapshot"); ok {
+		m.PriceSnapshot = v
+	}
+	if v, ok := r.String("currency_snapshot"); ok {
+		m.CurrencySnapshot = v
+	}
+	if v, ok := r.Int("reservation_time"); ok {
+		m.ReservationTime = v
+	}
+	if v, ok := r.String("status"); ok {
+		m.Status = v
+	}
+	if v, ok := r.String("origin"); ok {
+		m.Origin = v
+	}
+	if v, ok := r.String("rescheduled_from_id"); ok {
+		m.RescheduledFromId = v
+	}
+	if v, ok := r.String("status_before_conflict"); ok {
+		m.StatusBeforeConflict = v
+	}
+	if v, ok := r.String("payment_id"); ok {
+		m.PaymentId = v
+	}
+	if v, ok := r.Int("hold_until"); ok {
+		m.HoldUntil = time.Unix(v)
+	}
+	if v, ok := r.String("notes"); ok {
+		m.Notes = v
+	}
+	if v, ok := r.Bool("overbooked"); ok {
+		m.Overbooked = v
+	}
+	if v, ok := r.Int("updated_at"); ok {
+		m.UpdatedAt = time.Nano(v)
+	}
+	if v, ok := r.String("updated_by"); ok {
+		m.UpdatedBy = v
+	}
+	if v, ok := r.Int("revision"); ok {
+		m.Revision = v
+	}
 }
 
 type ReservationList []*Reservation
 
-func (s *ReservationList) Len() int             { return len(*s) }
-func (s *ReservationList) At(i int) model.Fielder { return (*s)[i] }
-func (s *ReservationList) Append() model.Fielder  { v := &Reservation{}; *s = append(*s, v); return v }
-func (s *ReservationList) IsNil() bool          { return s == nil }
+func (s *ReservationList) Len() int                         { return len(*s) }
+func (s *ReservationList) At(i int) model.Fielder           { return (*s)[i] }
+func (s *ReservationList) Append() model.Fielder            { v := &Reservation{}; *s = append(*s, v); return v }
+func (s *ReservationList) IsNil() bool                      { return s == nil }
 func (s *ReservationList) EncodeFields(_ model.FieldWriter) {}
 func (s *ReservationList) DecodeFields(_ model.FieldReader) {}
 
@@ -485,51 +667,51 @@ func (m *Reservation) Item() model.Item {
 }
 
 var Reservation_ = struct {
-	Id string
-	TenantId string
-	ClientId string
-	CreatorUserId string
+	Id                      string
+	TenantId                string
+	ClientId                string
+	CreatorUserId           string
 	EmployeeServiceConfigId string
-	StaffIdsnapshot string
-	ServiceIdsnapshot string
-	DurationMinSnapshot string
-	PriceSnapshot string
-	CurrencySnapshot string
-	ReservationTime string
-	Status string
-	Origin string
-	RescheduledFromId string
-	StatusBeforeConflict string
-	PaymentId string
-	HoldUntil string
-	Notes string
-	Overbooked string
-	UpdatedAt string
-	UpdatedBy string
-	Revision string
+	StaffIdsnapshot         string
+	ServiceIdsnapshot       string
+	DurationMinSnapshot     string
+	PriceSnapshot           string
+	CurrencySnapshot        string
+	ReservationTime         string
+	Status                  string
+	Origin                  string
+	RescheduledFromId       string
+	StatusBeforeConflict    string
+	PaymentId               string
+	HoldUntil               string
+	Notes                   string
+	Overbooked              string
+	UpdatedAt               string
+	UpdatedBy               string
+	Revision                string
 }{
-	Id: "id",
-	TenantId: "tenant_id",
-	ClientId: "client_id",
-	CreatorUserId: "creator_user_id",
+	Id:                      "id",
+	TenantId:                "tenant_id",
+	ClientId:                "client_id",
+	CreatorUserId:           "creator_user_id",
 	EmployeeServiceConfigId: "employee_service_config_id",
-	StaffIdsnapshot: "staff_idsnapshot",
-	ServiceIdsnapshot: "service_idsnapshot",
-	DurationMinSnapshot: "duration_min_snapshot",
-	PriceSnapshot: "price_snapshot",
-	CurrencySnapshot: "currency_snapshot",
-	ReservationTime: "reservation_time",
-	Status: "status",
-	Origin: "origin",
-	RescheduledFromId: "rescheduled_from_id",
-	StatusBeforeConflict: "status_before_conflict",
-	PaymentId: "payment_id",
-	HoldUntil: "hold_until",
-	Notes: "notes",
-	Overbooked: "overbooked",
-	UpdatedAt: "updated_at",
-	UpdatedBy: "updated_by",
-	Revision: "revision",
+	StaffIdsnapshot:         "staff_idsnapshot",
+	ServiceIdsnapshot:       "service_idsnapshot",
+	DurationMinSnapshot:     "duration_min_snapshot",
+	PriceSnapshot:           "price_snapshot",
+	CurrencySnapshot:        "currency_snapshot",
+	ReservationTime:         "reservation_time",
+	Status:                  "status",
+	Origin:                  "origin",
+	RescheduledFromId:       "rescheduled_from_id",
+	StatusBeforeConflict:    "status_before_conflict",
+	PaymentId:               "payment_id",
+	HoldUntil:               "hold_until",
+	Notes:                   "notes",
+	Overbooked:              "overbooked",
+	UpdatedAt:               "updated_at",
+	UpdatedBy:               "updated_by",
+	Revision:                "revision",
 }
 
 func ReadOneReservation(qb *orm.QB, model *Reservation) (*Reservation, error) {
@@ -556,13 +738,13 @@ func (m *Reservation) SchemaExt() []model.FieldExt {
 }
 
 type ReservationForm struct {
-	Id string
-	ClientId string
-	Day string
-	Hour string
-	Notes string
-	Status string
-	Origin string
+	Id         string
+	ClientId   string
+	Day        string
+	Hour       string
+	Notes      string
+	Status     string
+	Origin     string
 	Overbooked bool
 }
 
@@ -570,7 +752,9 @@ func (m *ReservationForm) ModelName() string { return "reservation_form" }
 
 func (m *ReservationForm) Schema() []model.Field { return ReservationFormModel.Fields }
 
-func (m *ReservationForm) Pointers() []any { return []any{&m.Id, &m.ClientId, &m.Day, &m.Hour, &m.Notes, &m.Status, &m.Origin, &m.Overbooked} }
+func (m *ReservationForm) Pointers() []any {
+	return []any{&m.Id, &m.ClientId, &m.Day, &m.Hour, &m.Notes, &m.Status, &m.Origin, &m.Overbooked}
+}
 
 func (m *ReservationForm) IsNil() bool { return m == nil }
 
@@ -586,22 +770,42 @@ func (m *ReservationForm) EncodeFields(w model.FieldWriter) {
 }
 
 func (m *ReservationForm) DecodeFields(r model.FieldReader) {
-	if v, ok := r.String("id"); ok { m.Id = v }
-	if v, ok := r.String("client_id"); ok { m.ClientId = v }
-	if v, ok := r.String("day"); ok { m.Day = v }
-	if v, ok := r.String("hour"); ok { m.Hour = v }
-	if v, ok := r.String("notes"); ok { m.Notes = v }
-	if v, ok := r.String("status"); ok { m.Status = v }
-	if v, ok := r.String("origin"); ok { m.Origin = v }
-	if v, ok := r.Bool("overbooked"); ok { m.Overbooked = v }
+	if v, ok := r.String("id"); ok {
+		m.Id = v
+	}
+	if v, ok := r.String("client_id"); ok {
+		m.ClientId = v
+	}
+	if v, ok := r.String("day"); ok {
+		m.Day = v
+	}
+	if v, ok := r.String("hour"); ok {
+		m.Hour = v
+	}
+	if v, ok := r.String("notes"); ok {
+		m.Notes = v
+	}
+	if v, ok := r.String("status"); ok {
+		m.Status = v
+	}
+	if v, ok := r.String("origin"); ok {
+		m.Origin = v
+	}
+	if v, ok := r.Bool("overbooked"); ok {
+		m.Overbooked = v
+	}
 }
 
 type ReservationFormList []*ReservationForm
 
-func (s *ReservationFormList) Len() int             { return len(*s) }
+func (s *ReservationFormList) Len() int               { return len(*s) }
 func (s *ReservationFormList) At(i int) model.Fielder { return (*s)[i] }
-func (s *ReservationFormList) Append() model.Fielder  { v := &ReservationForm{}; *s = append(*s, v); return v }
-func (s *ReservationFormList) IsNil() bool          { return s == nil }
+func (s *ReservationFormList) Append() model.Fielder {
+	v := &ReservationForm{}
+	*s = append(*s, v)
+	return v
+}
+func (s *ReservationFormList) IsNil() bool                      { return s == nil }
 func (s *ReservationFormList) EncodeFields(_ model.FieldWriter) {}
 func (s *ReservationFormList) DecodeFields(_ model.FieldReader) {}
 
@@ -617,22 +821,22 @@ func (m *ReservationForm) Item() model.Item {
 }
 
 var ReservationForm_ = struct {
-	Id string
-	ClientId string
-	Day string
-	Hour string
-	Notes string
-	Status string
-	Origin string
+	Id         string
+	ClientId   string
+	Day        string
+	Hour       string
+	Notes      string
+	Status     string
+	Origin     string
 	Overbooked string
 }{
-	Id: "id",
-	ClientId: "client_id",
-	Day: "day",
-	Hour: "hour",
-	Notes: "notes",
-	Status: "status",
-	Origin: "origin",
+	Id:         "id",
+	ClientId:   "client_id",
+	Day:        "day",
+	Hour:       "hour",
+	Notes:      "notes",
+	Status:     "status",
+	Origin:     "origin",
 	Overbooked: "overbooked",
 }
 
@@ -654,55 +858,89 @@ func ReadAllReservationForm(qb *orm.QB) (ReservationFormList, error) {
 }
 
 type ReservationOverbooking struct {
-	Id string
-	TenantId string
-	ClientId string
+	Id                      string
+	TenantId                string
+	ClientId                string
 	EmployeeServiceConfigId string
-	SlotTimeUtc time.Unix
-	Notes string
-	ReservationId string
-	ActorId string
-	CreatedAt time.Nano
+	SlotTimeUtc             time.Unix
+	Notes                   string
+	ReservationId           string
+	ActorId                 string
+	CreatedAt               time.Nano
 }
 
 func (m *ReservationOverbooking) ModelName() string { return "reservation_overbooking" }
 
 func (m *ReservationOverbooking) Schema() []model.Field { return ReservationOverbookingModel.Fields }
 
-func (m *ReservationOverbooking) Pointers() []any { return []any{&m.Id, &m.TenantId, &m.ClientId, &m.EmployeeServiceConfigId, (*int64)(&m.SlotTimeUtc), &m.Notes, &m.ReservationId, &m.ActorId, (*int64)(&m.CreatedAt)} }
+func (m *ReservationOverbooking) Pointers() []any {
+	return []any{&m.Id, &m.TenantId, &m.ClientId, &m.EmployeeServiceConfigId, (*int64)(&m.SlotTimeUtc), &m.Notes, &m.ReservationId, &m.ActorId, (*int64)(&m.CreatedAt)}
+}
 
 func (m *ReservationOverbooking) IsNil() bool { return m == nil }
 
 func (m *ReservationOverbooking) EncodeFields(w model.FieldWriter) {
-	if m.Id != "" { w.String("id", m.Id) }
+	if m.Id != "" {
+		w.String("id", m.Id)
+	}
 	w.String("tenant_id", m.TenantId)
 	w.String("client_id", m.ClientId)
 	w.String("employee_service_config_id", m.EmployeeServiceConfigId)
 	w.Int("slot_time_utc", int64(m.SlotTimeUtc))
-	if m.Notes != "" { w.String("notes", m.Notes) }
-	if m.ReservationId != "" { w.String("reservation_id", m.ReservationId) }
-	if m.ActorId != "" { w.String("actor_id", m.ActorId) }
-	if m.CreatedAt != 0 { w.Int("created_at", int64(m.CreatedAt)) }
+	if m.Notes != "" {
+		w.String("notes", m.Notes)
+	}
+	if m.ReservationId != "" {
+		w.String("reservation_id", m.ReservationId)
+	}
+	if m.ActorId != "" {
+		w.String("actor_id", m.ActorId)
+	}
+	if m.CreatedAt != 0 {
+		w.Int("created_at", int64(m.CreatedAt))
+	}
 }
 
 func (m *ReservationOverbooking) DecodeFields(r model.FieldReader) {
-	if v, ok := r.String("id"); ok { m.Id = v }
-	if v, ok := r.String("tenant_id"); ok { m.TenantId = v }
-	if v, ok := r.String("client_id"); ok { m.ClientId = v }
-	if v, ok := r.String("employee_service_config_id"); ok { m.EmployeeServiceConfigId = v }
-	if v, ok := r.Int("slot_time_utc"); ok { m.SlotTimeUtc = time.Unix(v) }
-	if v, ok := r.String("notes"); ok { m.Notes = v }
-	if v, ok := r.String("reservation_id"); ok { m.ReservationId = v }
-	if v, ok := r.String("actor_id"); ok { m.ActorId = v }
-	if v, ok := r.Int("created_at"); ok { m.CreatedAt = time.Nano(v) }
+	if v, ok := r.String("id"); ok {
+		m.Id = v
+	}
+	if v, ok := r.String("tenant_id"); ok {
+		m.TenantId = v
+	}
+	if v, ok := r.String("client_id"); ok {
+		m.ClientId = v
+	}
+	if v, ok := r.String("employee_service_config_id"); ok {
+		m.EmployeeServiceConfigId = v
+	}
+	if v, ok := r.Int("slot_time_utc"); ok {
+		m.SlotTimeUtc = time.Unix(v)
+	}
+	if v, ok := r.String("notes"); ok {
+		m.Notes = v
+	}
+	if v, ok := r.String("reservation_id"); ok {
+		m.ReservationId = v
+	}
+	if v, ok := r.String("actor_id"); ok {
+		m.ActorId = v
+	}
+	if v, ok := r.Int("created_at"); ok {
+		m.CreatedAt = time.Nano(v)
+	}
 }
 
 type ReservationOverbookingList []*ReservationOverbooking
 
-func (s *ReservationOverbookingList) Len() int             { return len(*s) }
+func (s *ReservationOverbookingList) Len() int               { return len(*s) }
 func (s *ReservationOverbookingList) At(i int) model.Fielder { return (*s)[i] }
-func (s *ReservationOverbookingList) Append() model.Fielder  { v := &ReservationOverbooking{}; *s = append(*s, v); return v }
-func (s *ReservationOverbookingList) IsNil() bool          { return s == nil }
+func (s *ReservationOverbookingList) Append() model.Fielder {
+	v := &ReservationOverbooking{}
+	*s = append(*s, v)
+	return v
+}
+func (s *ReservationOverbookingList) IsNil() bool                      { return s == nil }
 func (s *ReservationOverbookingList) EncodeFields(_ model.FieldWriter) {}
 func (s *ReservationOverbookingList) DecodeFields(_ model.FieldReader) {}
 
@@ -714,25 +952,25 @@ func (*ReservationOverbooking) Allow() model.Action     { return ReservationOver
 func (*ReservationOverbookingList) Allow() model.Action { return ReservationOverbookingModel.Allow }
 
 var ReservationOverbooking_ = struct {
-	Id string
-	TenantId string
-	ClientId string
+	Id                      string
+	TenantId                string
+	ClientId                string
 	EmployeeServiceConfigId string
-	SlotTimeUtc string
-	Notes string
-	ReservationId string
-	ActorId string
-	CreatedAt string
+	SlotTimeUtc             string
+	Notes                   string
+	ReservationId           string
+	ActorId                 string
+	CreatedAt               string
 }{
-	Id: "id",
-	TenantId: "tenant_id",
-	ClientId: "client_id",
+	Id:                      "id",
+	TenantId:                "tenant_id",
+	ClientId:                "client_id",
 	EmployeeServiceConfigId: "employee_service_config_id",
-	SlotTimeUtc: "slot_time_utc",
-	Notes: "notes",
-	ReservationId: "reservation_id",
-	ActorId: "actor_id",
-	CreatedAt: "created_at",
+	SlotTimeUtc:             "slot_time_utc",
+	Notes:                   "notes",
+	ReservationId:           "reservation_id",
+	ActorId:                 "actor_id",
+	CreatedAt:               "created_at",
 }
 
 func ReadOneReservationOverbooking(qb *orm.QB, model *ReservationOverbooking) (*ReservationOverbooking, error) {
@@ -759,25 +997,25 @@ func (m *ReservationOverbooking) SchemaExt() []model.FieldExt {
 }
 
 type OnlineReservation struct {
-	Id string
-	TenantId string
+	Id                      string
+	TenantId                string
 	EmployeeServiceConfigId string
-	SlotTimeUtc time.Unix
-	DocumentNumber string
-	Name string
-	Phone string
-	Email string
-	Notes string
-	ReturnTo string
-	ReservationId string
-	PatientId string
-	PaymentId string
-	PaymentUrl string
-	PayField string
-	PayToken string
-	Status string
-	Failure string
-	CreatedAt time.Nano
+	SlotTimeUtc             time.Unix
+	DocumentNumber          string
+	Name                    string
+	Phone                   string
+	Email                   string
+	Notes                   string
+	ReturnTo                string
+	ReservationId           string
+	PatientId               string
+	PaymentId               string
+	PaymentUrl              string
+	PayField                string
+	PayToken                string
+	Status                  string
+	Failure                 string
+	CreatedAt               time.Nano
 }
 
 func (m *OnlineReservation) ModelName() string { return "online_reservation" }
@@ -789,60 +1027,132 @@ func (OnlineReservationProcess) ModelName() string { return "online_reservation.
 
 func (m *OnlineReservation) Schema() []model.Field { return OnlineReservationModel.Fields }
 
-func (m *OnlineReservation) Pointers() []any { return []any{&m.Id, &m.TenantId, &m.EmployeeServiceConfigId, (*int64)(&m.SlotTimeUtc), &m.DocumentNumber, &m.Name, &m.Phone, &m.Email, &m.Notes, &m.ReturnTo, &m.ReservationId, &m.PatientId, &m.PaymentId, &m.PaymentUrl, &m.PayField, &m.PayToken, &m.Status, &m.Failure, (*int64)(&m.CreatedAt)} }
+func (m *OnlineReservation) Pointers() []any {
+	return []any{&m.Id, &m.TenantId, &m.EmployeeServiceConfigId, (*int64)(&m.SlotTimeUtc), &m.DocumentNumber, &m.Name, &m.Phone, &m.Email, &m.Notes, &m.ReturnTo, &m.ReservationId, &m.PatientId, &m.PaymentId, &m.PaymentUrl, &m.PayField, &m.PayToken, &m.Status, &m.Failure, (*int64)(&m.CreatedAt)}
+}
 
 func (m *OnlineReservation) IsNil() bool { return m == nil }
 
 func (m *OnlineReservation) EncodeFields(w model.FieldWriter) {
-	if m.Id != "" { w.String("id", m.Id) }
+	if m.Id != "" {
+		w.String("id", m.Id)
+	}
 	w.String("tenant_id", m.TenantId)
 	w.String("employee_service_config_id", m.EmployeeServiceConfigId)
 	w.Int("slot_time_utc", int64(m.SlotTimeUtc))
 	w.String("document_number", m.DocumentNumber)
 	w.String("name", m.Name)
-	if m.Phone != "" { w.String("phone", m.Phone) }
-	if m.Email != "" { w.String("email", m.Email) }
-	if m.Notes != "" { w.String("notes", m.Notes) }
-	if m.ReturnTo != "" { w.String("return_to", m.ReturnTo) }
-	if m.ReservationId != "" { w.String("reservation_id", m.ReservationId) }
-	if m.PatientId != "" { w.String("patient_id", m.PatientId) }
-	if m.PaymentId != "" { w.String("payment_id", m.PaymentId) }
-	if m.PaymentUrl != "" { w.String("payment_url", m.PaymentUrl) }
-	if m.PayField != "" { w.String("pay_field", m.PayField) }
-	if m.PayToken != "" { w.String("pay_token", m.PayToken) }
-	if m.Status != "" { w.String("status", m.Status) }
-	if m.Failure != "" { w.String("failure", m.Failure) }
-	if m.CreatedAt != 0 { w.Int("created_at", int64(m.CreatedAt)) }
+	if m.Phone != "" {
+		w.String("phone", m.Phone)
+	}
+	if m.Email != "" {
+		w.String("email", m.Email)
+	}
+	if m.Notes != "" {
+		w.String("notes", m.Notes)
+	}
+	if m.ReturnTo != "" {
+		w.String("return_to", m.ReturnTo)
+	}
+	if m.ReservationId != "" {
+		w.String("reservation_id", m.ReservationId)
+	}
+	if m.PatientId != "" {
+		w.String("patient_id", m.PatientId)
+	}
+	if m.PaymentId != "" {
+		w.String("payment_id", m.PaymentId)
+	}
+	if m.PaymentUrl != "" {
+		w.String("payment_url", m.PaymentUrl)
+	}
+	if m.PayField != "" {
+		w.String("pay_field", m.PayField)
+	}
+	if m.PayToken != "" {
+		w.String("pay_token", m.PayToken)
+	}
+	if m.Status != "" {
+		w.String("status", m.Status)
+	}
+	if m.Failure != "" {
+		w.String("failure", m.Failure)
+	}
+	if m.CreatedAt != 0 {
+		w.Int("created_at", int64(m.CreatedAt))
+	}
 }
 
 func (m *OnlineReservation) DecodeFields(r model.FieldReader) {
-	if v, ok := r.String("id"); ok { m.Id = v }
-	if v, ok := r.String("tenant_id"); ok { m.TenantId = v }
-	if v, ok := r.String("employee_service_config_id"); ok { m.EmployeeServiceConfigId = v }
-	if v, ok := r.Int("slot_time_utc"); ok { m.SlotTimeUtc = time.Unix(v) }
-	if v, ok := r.String("document_number"); ok { m.DocumentNumber = v }
-	if v, ok := r.String("name"); ok { m.Name = v }
-	if v, ok := r.String("phone"); ok { m.Phone = v }
-	if v, ok := r.String("email"); ok { m.Email = v }
-	if v, ok := r.String("notes"); ok { m.Notes = v }
-	if v, ok := r.String("return_to"); ok { m.ReturnTo = v }
-	if v, ok := r.String("reservation_id"); ok { m.ReservationId = v }
-	if v, ok := r.String("patient_id"); ok { m.PatientId = v }
-	if v, ok := r.String("payment_id"); ok { m.PaymentId = v }
-	if v, ok := r.String("payment_url"); ok { m.PaymentUrl = v }
-	if v, ok := r.String("pay_field"); ok { m.PayField = v }
-	if v, ok := r.String("pay_token"); ok { m.PayToken = v }
-	if v, ok := r.String("status"); ok { m.Status = v }
-	if v, ok := r.String("failure"); ok { m.Failure = v }
-	if v, ok := r.Int("created_at"); ok { m.CreatedAt = time.Nano(v) }
+	if v, ok := r.String("id"); ok {
+		m.Id = v
+	}
+	if v, ok := r.String("tenant_id"); ok {
+		m.TenantId = v
+	}
+	if v, ok := r.String("employee_service_config_id"); ok {
+		m.EmployeeServiceConfigId = v
+	}
+	if v, ok := r.Int("slot_time_utc"); ok {
+		m.SlotTimeUtc = time.Unix(v)
+	}
+	if v, ok := r.String("document_number"); ok {
+		m.DocumentNumber = v
+	}
+	if v, ok := r.String("name"); ok {
+		m.Name = v
+	}
+	if v, ok := r.String("phone"); ok {
+		m.Phone = v
+	}
+	if v, ok := r.String("email"); ok {
+		m.Email = v
+	}
+	if v, ok := r.String("notes"); ok {
+		m.Notes = v
+	}
+	if v, ok := r.String("return_to"); ok {
+		m.ReturnTo = v
+	}
+	if v, ok := r.String("reservation_id"); ok {
+		m.ReservationId = v
+	}
+	if v, ok := r.String("patient_id"); ok {
+		m.PatientId = v
+	}
+	if v, ok := r.String("payment_id"); ok {
+		m.PaymentId = v
+	}
+	if v, ok := r.String("payment_url"); ok {
+		m.PaymentUrl = v
+	}
+	if v, ok := r.String("pay_field"); ok {
+		m.PayField = v
+	}
+	if v, ok := r.String("pay_token"); ok {
+		m.PayToken = v
+	}
+	if v, ok := r.String("status"); ok {
+		m.Status = v
+	}
+	if v, ok := r.String("failure"); ok {
+		m.Failure = v
+	}
+	if v, ok := r.Int("created_at"); ok {
+		m.CreatedAt = time.Nano(v)
+	}
 }
 
 type OnlineReservationList []*OnlineReservation
 
-func (s *OnlineReservationList) Len() int             { return len(*s) }
+func (s *OnlineReservationList) Len() int               { return len(*s) }
 func (s *OnlineReservationList) At(i int) model.Fielder { return (*s)[i] }
-func (s *OnlineReservationList) Append() model.Fielder  { v := &OnlineReservation{}; *s = append(*s, v); return v }
-func (s *OnlineReservationList) IsNil() bool          { return s == nil }
+func (s *OnlineReservationList) Append() model.Fielder {
+	v := &OnlineReservation{}
+	*s = append(*s, v)
+	return v
+}
+func (s *OnlineReservationList) IsNil() bool                      { return s == nil }
 func (s *OnlineReservationList) EncodeFields(_ model.FieldWriter) {}
 func (s *OnlineReservationList) DecodeFields(_ model.FieldReader) {}
 
@@ -854,45 +1164,45 @@ func (*OnlineReservation) Allow() model.Action     { return OnlineReservationMod
 func (*OnlineReservationList) Allow() model.Action { return OnlineReservationModel.Allow }
 
 var OnlineReservation_ = struct {
-	Id string
-	TenantId string
+	Id                      string
+	TenantId                string
 	EmployeeServiceConfigId string
-	SlotTimeUtc string
-	DocumentNumber string
-	Name string
-	Phone string
-	Email string
-	Notes string
-	ReturnTo string
-	ReservationId string
-	PatientId string
-	PaymentId string
-	PaymentUrl string
-	PayField string
-	PayToken string
-	Status string
-	Failure string
-	CreatedAt string
+	SlotTimeUtc             string
+	DocumentNumber          string
+	Name                    string
+	Phone                   string
+	Email                   string
+	Notes                   string
+	ReturnTo                string
+	ReservationId           string
+	PatientId               string
+	PaymentId               string
+	PaymentUrl              string
+	PayField                string
+	PayToken                string
+	Status                  string
+	Failure                 string
+	CreatedAt               string
 }{
-	Id: "id",
-	TenantId: "tenant_id",
+	Id:                      "id",
+	TenantId:                "tenant_id",
 	EmployeeServiceConfigId: "employee_service_config_id",
-	SlotTimeUtc: "slot_time_utc",
-	DocumentNumber: "document_number",
-	Name: "name",
-	Phone: "phone",
-	Email: "email",
-	Notes: "notes",
-	ReturnTo: "return_to",
-	ReservationId: "reservation_id",
-	PatientId: "patient_id",
-	PaymentId: "payment_id",
-	PaymentUrl: "payment_url",
-	PayField: "pay_field",
-	PayToken: "pay_token",
-	Status: "status",
-	Failure: "failure",
-	CreatedAt: "created_at",
+	SlotTimeUtc:             "slot_time_utc",
+	DocumentNumber:          "document_number",
+	Name:                    "name",
+	Phone:                   "phone",
+	Email:                   "email",
+	Notes:                   "notes",
+	ReturnTo:                "return_to",
+	ReservationId:           "reservation_id",
+	PatientId:               "patient_id",
+	PaymentId:               "payment_id",
+	PaymentUrl:              "payment_url",
+	PayField:                "pay_field",
+	PayToken:                "pay_token",
+	Status:                  "status",
+	Failure:                 "failure",
+	CreatedAt:               "created_at",
 }
 
 func ReadOneOnlineReservation(qb *orm.QB, model *OnlineReservation) (*OnlineReservation, error) {
@@ -919,10 +1229,10 @@ func (m *OnlineReservation) SchemaExt() []model.FieldExt {
 }
 
 type ReservationExpiry struct {
-	Id string
-	TenantId string
-	Expired int64
-	ActorId string
+	Id        string
+	TenantId  string
+	Expired   int64
+	ActorId   string
 	CreatedAt time.Nano
 }
 
@@ -930,32 +1240,56 @@ func (m *ReservationExpiry) ModelName() string { return "reservation_expiry" }
 
 func (m *ReservationExpiry) Schema() []model.Field { return ReservationExpiryModel.Fields }
 
-func (m *ReservationExpiry) Pointers() []any { return []any{&m.Id, &m.TenantId, &m.Expired, &m.ActorId, (*int64)(&m.CreatedAt)} }
+func (m *ReservationExpiry) Pointers() []any {
+	return []any{&m.Id, &m.TenantId, &m.Expired, &m.ActorId, (*int64)(&m.CreatedAt)}
+}
 
 func (m *ReservationExpiry) IsNil() bool { return m == nil }
 
 func (m *ReservationExpiry) EncodeFields(w model.FieldWriter) {
-	if m.Id != "" { w.String("id", m.Id) }
+	if m.Id != "" {
+		w.String("id", m.Id)
+	}
 	w.String("tenant_id", m.TenantId)
-	if m.Expired != 0 { w.Int("expired", m.Expired) }
-	if m.ActorId != "" { w.String("actor_id", m.ActorId) }
-	if m.CreatedAt != 0 { w.Int("created_at", int64(m.CreatedAt)) }
+	if m.Expired != 0 {
+		w.Int("expired", m.Expired)
+	}
+	if m.ActorId != "" {
+		w.String("actor_id", m.ActorId)
+	}
+	if m.CreatedAt != 0 {
+		w.Int("created_at", int64(m.CreatedAt))
+	}
 }
 
 func (m *ReservationExpiry) DecodeFields(r model.FieldReader) {
-	if v, ok := r.String("id"); ok { m.Id = v }
-	if v, ok := r.String("tenant_id"); ok { m.TenantId = v }
-	if v, ok := r.Int("expired"); ok { m.Expired = v }
-	if v, ok := r.String("actor_id"); ok { m.ActorId = v }
-	if v, ok := r.Int("created_at"); ok { m.CreatedAt = time.Nano(v) }
+	if v, ok := r.String("id"); ok {
+		m.Id = v
+	}
+	if v, ok := r.String("tenant_id"); ok {
+		m.TenantId = v
+	}
+	if v, ok := r.Int("expired"); ok {
+		m.Expired = v
+	}
+	if v, ok := r.String("actor_id"); ok {
+		m.ActorId = v
+	}
+	if v, ok := r.Int("created_at"); ok {
+		m.CreatedAt = time.Nano(v)
+	}
 }
 
 type ReservationExpiryList []*ReservationExpiry
 
-func (s *ReservationExpiryList) Len() int             { return len(*s) }
+func (s *ReservationExpiryList) Len() int               { return len(*s) }
 func (s *ReservationExpiryList) At(i int) model.Fielder { return (*s)[i] }
-func (s *ReservationExpiryList) Append() model.Fielder  { v := &ReservationExpiry{}; *s = append(*s, v); return v }
-func (s *ReservationExpiryList) IsNil() bool          { return s == nil }
+func (s *ReservationExpiryList) Append() model.Fielder {
+	v := &ReservationExpiry{}
+	*s = append(*s, v)
+	return v
+}
+func (s *ReservationExpiryList) IsNil() bool                      { return s == nil }
 func (s *ReservationExpiryList) EncodeFields(_ model.FieldWriter) {}
 func (s *ReservationExpiryList) DecodeFields(_ model.FieldReader) {}
 
@@ -967,16 +1301,16 @@ func (*ReservationExpiry) Allow() model.Action     { return ReservationExpiryMod
 func (*ReservationExpiryList) Allow() model.Action { return ReservationExpiryModel.Allow }
 
 var ReservationExpiry_ = struct {
-	Id string
-	TenantId string
-	Expired string
-	ActorId string
+	Id        string
+	TenantId  string
+	Expired   string
+	ActorId   string
 	CreatedAt string
 }{
-	Id: "id",
-	TenantId: "tenant_id",
-	Expired: "expired",
-	ActorId: "actor_id",
+	Id:        "id",
+	TenantId:  "tenant_id",
+	Expired:   "expired",
+	ActorId:   "actor_id",
 	CreatedAt: "created_at",
 }
 
@@ -998,49 +1332,81 @@ func ReadAllReservationExpiry(qb *orm.QB) (ReservationExpiryList, error) {
 }
 
 type ConflictRecompute struct {
-	Id string
-	TenantId string
-	From time.Unix
-	To time.Unix
+	Id         string
+	TenantId   string
+	From       time.Unix
+	To         time.Unix
 	Recomputed int64
-	ActorId string
-	CreatedAt time.Nano
+	ActorId    string
+	CreatedAt  time.Nano
 }
 
 func (m *ConflictRecompute) ModelName() string { return "conflict_recompute" }
 
 func (m *ConflictRecompute) Schema() []model.Field { return ConflictRecomputeModel.Fields }
 
-func (m *ConflictRecompute) Pointers() []any { return []any{&m.Id, &m.TenantId, (*int64)(&m.From), (*int64)(&m.To), &m.Recomputed, &m.ActorId, (*int64)(&m.CreatedAt)} }
+func (m *ConflictRecompute) Pointers() []any {
+	return []any{&m.Id, &m.TenantId, (*int64)(&m.From), (*int64)(&m.To), &m.Recomputed, &m.ActorId, (*int64)(&m.CreatedAt)}
+}
 
 func (m *ConflictRecompute) IsNil() bool { return m == nil }
 
 func (m *ConflictRecompute) EncodeFields(w model.FieldWriter) {
-	if m.Id != "" { w.String("id", m.Id) }
+	if m.Id != "" {
+		w.String("id", m.Id)
+	}
 	w.String("tenant_id", m.TenantId)
-	if m.From != 0 { w.Int("from", int64(m.From)) }
-	if m.To != 0 { w.Int("to", int64(m.To)) }
-	if m.Recomputed != 0 { w.Int("recomputed", m.Recomputed) }
-	if m.ActorId != "" { w.String("actor_id", m.ActorId) }
-	if m.CreatedAt != 0 { w.Int("created_at", int64(m.CreatedAt)) }
+	if m.From != 0 {
+		w.Int("from", int64(m.From))
+	}
+	if m.To != 0 {
+		w.Int("to", int64(m.To))
+	}
+	if m.Recomputed != 0 {
+		w.Int("recomputed", m.Recomputed)
+	}
+	if m.ActorId != "" {
+		w.String("actor_id", m.ActorId)
+	}
+	if m.CreatedAt != 0 {
+		w.Int("created_at", int64(m.CreatedAt))
+	}
 }
 
 func (m *ConflictRecompute) DecodeFields(r model.FieldReader) {
-	if v, ok := r.String("id"); ok { m.Id = v }
-	if v, ok := r.String("tenant_id"); ok { m.TenantId = v }
-	if v, ok := r.Int("from"); ok { m.From = time.Unix(v) }
-	if v, ok := r.Int("to"); ok { m.To = time.Unix(v) }
-	if v, ok := r.Int("recomputed"); ok { m.Recomputed = v }
-	if v, ok := r.String("actor_id"); ok { m.ActorId = v }
-	if v, ok := r.Int("created_at"); ok { m.CreatedAt = time.Nano(v) }
+	if v, ok := r.String("id"); ok {
+		m.Id = v
+	}
+	if v, ok := r.String("tenant_id"); ok {
+		m.TenantId = v
+	}
+	if v, ok := r.Int("from"); ok {
+		m.From = time.Unix(v)
+	}
+	if v, ok := r.Int("to"); ok {
+		m.To = time.Unix(v)
+	}
+	if v, ok := r.Int("recomputed"); ok {
+		m.Recomputed = v
+	}
+	if v, ok := r.String("actor_id"); ok {
+		m.ActorId = v
+	}
+	if v, ok := r.Int("created_at"); ok {
+		m.CreatedAt = time.Nano(v)
+	}
 }
 
 type ConflictRecomputeList []*ConflictRecompute
 
-func (s *ConflictRecomputeList) Len() int             { return len(*s) }
+func (s *ConflictRecomputeList) Len() int               { return len(*s) }
 func (s *ConflictRecomputeList) At(i int) model.Fielder { return (*s)[i] }
-func (s *ConflictRecomputeList) Append() model.Fielder  { v := &ConflictRecompute{}; *s = append(*s, v); return v }
-func (s *ConflictRecomputeList) IsNil() bool          { return s == nil }
+func (s *ConflictRecomputeList) Append() model.Fielder {
+	v := &ConflictRecompute{}
+	*s = append(*s, v)
+	return v
+}
+func (s *ConflictRecomputeList) IsNil() bool                      { return s == nil }
 func (s *ConflictRecomputeList) EncodeFields(_ model.FieldWriter) {}
 func (s *ConflictRecomputeList) DecodeFields(_ model.FieldReader) {}
 
@@ -1052,21 +1418,21 @@ func (*ConflictRecompute) Allow() model.Action     { return ConflictRecomputeMod
 func (*ConflictRecomputeList) Allow() model.Action { return ConflictRecomputeModel.Allow }
 
 var ConflictRecompute_ = struct {
-	Id string
-	TenantId string
-	From string
-	To string
+	Id         string
+	TenantId   string
+	From       string
+	To         string
 	Recomputed string
-	ActorId string
-	CreatedAt string
+	ActorId    string
+	CreatedAt  string
 }{
-	Id: "id",
-	TenantId: "tenant_id",
-	From: "from",
-	To: "to",
+	Id:         "id",
+	TenantId:   "tenant_id",
+	From:       "from",
+	To:         "to",
 	Recomputed: "recomputed",
-	ActorId: "actor_id",
-	CreatedAt: "created_at",
+	ActorId:    "actor_id",
+	CreatedAt:  "created_at",
 }
 
 func ReadOneConflictRecompute(qb *orm.QB, model *ConflictRecompute) (*ConflictRecompute, error) {
@@ -1088,45 +1454,71 @@ func ReadAllConflictRecompute(qb *orm.QB) (ConflictRecomputeList, error) {
 
 type TimeSlot struct {
 	StartUtc time.Unix
-	EndUtc time.Unix
-	StaffId string
-	OfferId string
-	From time.Unix
-	To time.Unix
+	EndUtc   time.Unix
+	StaffId  string
+	OfferId  string
+	From     time.Unix
+	To       time.Unix
 }
 
 func (m *TimeSlot) ModelName() string { return "time_slot" }
 
 func (m *TimeSlot) Schema() []model.Field { return TimeSlotModel.Fields }
 
-func (m *TimeSlot) Pointers() []any { return []any{(*int64)(&m.StartUtc), (*int64)(&m.EndUtc), &m.StaffId, &m.OfferId, (*int64)(&m.From), (*int64)(&m.To)} }
+func (m *TimeSlot) Pointers() []any {
+	return []any{(*int64)(&m.StartUtc), (*int64)(&m.EndUtc), &m.StaffId, &m.OfferId, (*int64)(&m.From), (*int64)(&m.To)}
+}
 
 func (m *TimeSlot) IsNil() bool { return m == nil }
 
 func (m *TimeSlot) EncodeFields(w model.FieldWriter) {
-	if m.StartUtc != 0 { w.Int("start_utc", int64(m.StartUtc)) }
-	if m.EndUtc != 0 { w.Int("end_utc", int64(m.EndUtc)) }
-	if m.StaffId != "" { w.String("staff_id", m.StaffId) }
-	if m.OfferId != "" { w.String("offer_id", m.OfferId) }
-	if m.From != 0 { w.Int("from", int64(m.From)) }
-	if m.To != 0 { w.Int("to", int64(m.To)) }
+	if m.StartUtc != 0 {
+		w.Int("start_utc", int64(m.StartUtc))
+	}
+	if m.EndUtc != 0 {
+		w.Int("end_utc", int64(m.EndUtc))
+	}
+	if m.StaffId != "" {
+		w.String("staff_id", m.StaffId)
+	}
+	if m.OfferId != "" {
+		w.String("offer_id", m.OfferId)
+	}
+	if m.From != 0 {
+		w.Int("from", int64(m.From))
+	}
+	if m.To != 0 {
+		w.Int("to", int64(m.To))
+	}
 }
 
 func (m *TimeSlot) DecodeFields(r model.FieldReader) {
-	if v, ok := r.Int("start_utc"); ok { m.StartUtc = time.Unix(v) }
-	if v, ok := r.Int("end_utc"); ok { m.EndUtc = time.Unix(v) }
-	if v, ok := r.String("staff_id"); ok { m.StaffId = v }
-	if v, ok := r.String("offer_id"); ok { m.OfferId = v }
-	if v, ok := r.Int("from"); ok { m.From = time.Unix(v) }
-	if v, ok := r.Int("to"); ok { m.To = time.Unix(v) }
+	if v, ok := r.Int("start_utc"); ok {
+		m.StartUtc = time.Unix(v)
+	}
+	if v, ok := r.Int("end_utc"); ok {
+		m.EndUtc = time.Unix(v)
+	}
+	if v, ok := r.String("staff_id"); ok {
+		m.StaffId = v
+	}
+	if v, ok := r.String("offer_id"); ok {
+		m.OfferId = v
+	}
+	if v, ok := r.Int("from"); ok {
+		m.From = time.Unix(v)
+	}
+	if v, ok := r.Int("to"); ok {
+		m.To = time.Unix(v)
+	}
 }
 
 type TimeSlotList []*TimeSlot
 
-func (s *TimeSlotList) Len() int             { return len(*s) }
-func (s *TimeSlotList) At(i int) model.Fielder { return (*s)[i] }
-func (s *TimeSlotList) Append() model.Fielder  { v := &TimeSlot{}; *s = append(*s, v); return v }
-func (s *TimeSlotList) IsNil() bool          { return s == nil }
+func (s *TimeSlotList) Len() int                         { return len(*s) }
+func (s *TimeSlotList) At(i int) model.Fielder           { return (*s)[i] }
+func (s *TimeSlotList) Append() model.Fielder            { v := &TimeSlot{}; *s = append(*s, v); return v }
+func (s *TimeSlotList) IsNil() bool                      { return s == nil }
 func (s *TimeSlotList) EncodeFields(_ model.FieldWriter) {}
 func (s *TimeSlotList) DecodeFields(_ model.FieldReader) {}
 
@@ -1138,9 +1530,9 @@ func (*TimeSlot) Allow() model.Action     { return TimeSlotModel.Allow }
 func (*TimeSlotList) Allow() model.Action { return TimeSlotModel.Allow }
 
 type DayLimits struct {
-	Date time.Unix
-	Open bool
-	OpenMin int64
+	Date     time.Unix
+	Open     bool
+	OpenMin  int64
 	CloseMin int64
 }
 
@@ -1148,30 +1540,48 @@ func (m *DayLimits) ModelName() string { return "day_limits" }
 
 func (m *DayLimits) Schema() []model.Field { return DayLimitsModel.Fields }
 
-func (m *DayLimits) Pointers() []any { return []any{(*int64)(&m.Date), &m.Open, &m.OpenMin, &m.CloseMin} }
+func (m *DayLimits) Pointers() []any {
+	return []any{(*int64)(&m.Date), &m.Open, &m.OpenMin, &m.CloseMin}
+}
 
 func (m *DayLimits) IsNil() bool { return m == nil }
 
 func (m *DayLimits) EncodeFields(w model.FieldWriter) {
-	if m.Date != 0 { w.Int("date", int64(m.Date)) }
-	if m.Open { w.Bool("open", m.Open) }
-	if m.OpenMin != 0 { w.Int("open_min", m.OpenMin) }
-	if m.CloseMin != 0 { w.Int("close_min", m.CloseMin) }
+	if m.Date != 0 {
+		w.Int("date", int64(m.Date))
+	}
+	if m.Open {
+		w.Bool("open", m.Open)
+	}
+	if m.OpenMin != 0 {
+		w.Int("open_min", m.OpenMin)
+	}
+	if m.CloseMin != 0 {
+		w.Int("close_min", m.CloseMin)
+	}
 }
 
 func (m *DayLimits) DecodeFields(r model.FieldReader) {
-	if v, ok := r.Int("date"); ok { m.Date = time.Unix(v) }
-	if v, ok := r.Bool("open"); ok { m.Open = v }
-	if v, ok := r.Int("open_min"); ok { m.OpenMin = v }
-	if v, ok := r.Int("close_min"); ok { m.CloseMin = v }
+	if v, ok := r.Int("date"); ok {
+		m.Date = time.Unix(v)
+	}
+	if v, ok := r.Bool("open"); ok {
+		m.Open = v
+	}
+	if v, ok := r.Int("open_min"); ok {
+		m.OpenMin = v
+	}
+	if v, ok := r.Int("close_min"); ok {
+		m.CloseMin = v
+	}
 }
 
 type DayLimitsList []*DayLimits
 
-func (s *DayLimitsList) Len() int             { return len(*s) }
-func (s *DayLimitsList) At(i int) model.Fielder { return (*s)[i] }
-func (s *DayLimitsList) Append() model.Fielder  { v := &DayLimits{}; *s = append(*s, v); return v }
-func (s *DayLimitsList) IsNil() bool          { return s == nil }
+func (s *DayLimitsList) Len() int                         { return len(*s) }
+func (s *DayLimitsList) At(i int) model.Fielder           { return (*s)[i] }
+func (s *DayLimitsList) Append() model.Fielder            { v := &DayLimits{}; *s = append(*s, v); return v }
+func (s *DayLimitsList) IsNil() bool                      { return s == nil }
 func (s *DayLimitsList) EncodeFields(_ model.FieldWriter) {}
 func (s *DayLimitsList) DecodeFields(_ model.FieldReader) {}
 
@@ -1184,45 +1594,75 @@ func (*DayLimitsList) Allow() model.Action { return DayLimitsModel.Allow }
 
 type ConflictingReservation struct {
 	ReservationId string
-	StartsAt time.Unix
-	ClientId string
-	Reason string
-	StaffId string
-	From time.Unix
+	StartsAt      time.Unix
+	ClientId      string
+	Reason        string
+	StaffId       string
+	From          time.Unix
 }
 
 func (m *ConflictingReservation) ModelName() string { return "conflicting_reservation" }
 
 func (m *ConflictingReservation) Schema() []model.Field { return ConflictingReservationModel.Fields }
 
-func (m *ConflictingReservation) Pointers() []any { return []any{&m.ReservationId, (*int64)(&m.StartsAt), &m.ClientId, &m.Reason, &m.StaffId, (*int64)(&m.From)} }
+func (m *ConflictingReservation) Pointers() []any {
+	return []any{&m.ReservationId, (*int64)(&m.StartsAt), &m.ClientId, &m.Reason, &m.StaffId, (*int64)(&m.From)}
+}
 
 func (m *ConflictingReservation) IsNil() bool { return m == nil }
 
 func (m *ConflictingReservation) EncodeFields(w model.FieldWriter) {
-	if m.ReservationId != "" { w.String("reservation_id", m.ReservationId) }
-	if m.StartsAt != 0 { w.Int("starts_at", int64(m.StartsAt)) }
-	if m.ClientId != "" { w.String("client_id", m.ClientId) }
-	if m.Reason != "" { w.String("reason", m.Reason) }
-	if m.StaffId != "" { w.String("staff_id", m.StaffId) }
-	if m.From != 0 { w.Int("from", int64(m.From)) }
+	if m.ReservationId != "" {
+		w.String("reservation_id", m.ReservationId)
+	}
+	if m.StartsAt != 0 {
+		w.Int("starts_at", int64(m.StartsAt))
+	}
+	if m.ClientId != "" {
+		w.String("client_id", m.ClientId)
+	}
+	if m.Reason != "" {
+		w.String("reason", m.Reason)
+	}
+	if m.StaffId != "" {
+		w.String("staff_id", m.StaffId)
+	}
+	if m.From != 0 {
+		w.Int("from", int64(m.From))
+	}
 }
 
 func (m *ConflictingReservation) DecodeFields(r model.FieldReader) {
-	if v, ok := r.String("reservation_id"); ok { m.ReservationId = v }
-	if v, ok := r.Int("starts_at"); ok { m.StartsAt = time.Unix(v) }
-	if v, ok := r.String("client_id"); ok { m.ClientId = v }
-	if v, ok := r.String("reason"); ok { m.Reason = v }
-	if v, ok := r.String("staff_id"); ok { m.StaffId = v }
-	if v, ok := r.Int("from"); ok { m.From = time.Unix(v) }
+	if v, ok := r.String("reservation_id"); ok {
+		m.ReservationId = v
+	}
+	if v, ok := r.Int("starts_at"); ok {
+		m.StartsAt = time.Unix(v)
+	}
+	if v, ok := r.String("client_id"); ok {
+		m.ClientId = v
+	}
+	if v, ok := r.String("reason"); ok {
+		m.Reason = v
+	}
+	if v, ok := r.String("staff_id"); ok {
+		m.StaffId = v
+	}
+	if v, ok := r.Int("from"); ok {
+		m.From = time.Unix(v)
+	}
 }
 
 type ConflictingReservationList []*ConflictingReservation
 
-func (s *ConflictingReservationList) Len() int             { return len(*s) }
+func (s *ConflictingReservationList) Len() int               { return len(*s) }
 func (s *ConflictingReservationList) At(i int) model.Fielder { return (*s)[i] }
-func (s *ConflictingReservationList) Append() model.Fielder  { v := &ConflictingReservation{}; *s = append(*s, v); return v }
-func (s *ConflictingReservationList) IsNil() bool          { return s == nil }
+func (s *ConflictingReservationList) Append() model.Fielder {
+	v := &ConflictingReservation{}
+	*s = append(*s, v)
+	return v
+}
+func (s *ConflictingReservationList) IsNil() bool                      { return s == nil }
 func (s *ConflictingReservationList) EncodeFields(_ model.FieldWriter) {}
 func (s *ConflictingReservationList) DecodeFields(_ model.FieldReader) {}
 
@@ -1234,15 +1674,15 @@ func (*ConflictingReservation) Allow() model.Action     { return ConflictingRese
 func (*ConflictingReservationList) Allow() model.Action { return ConflictingReservationModel.Allow }
 
 type BookableService struct {
-	OfferId string
-	StaffId string
-	StaffName string
-	Specialty string
-	ServiceId string
-	ServiceName string
-	DurationMin int64
-	Price float64
-	Currency string
+	OfferId         string
+	StaffId         string
+	StaffName       string
+	Specialty       string
+	ServiceId       string
+	ServiceName     string
+	DurationMin     int64
+	Price           float64
+	Currency        string
 	PaymentRequired bool
 }
 
@@ -1250,42 +1690,88 @@ func (m *BookableService) ModelName() string { return "bookable_service" }
 
 func (m *BookableService) Schema() []model.Field { return BookableServiceModel.Fields }
 
-func (m *BookableService) Pointers() []any { return []any{&m.OfferId, &m.StaffId, &m.StaffName, &m.Specialty, &m.ServiceId, &m.ServiceName, &m.DurationMin, &m.Price, &m.Currency, &m.PaymentRequired} }
+func (m *BookableService) Pointers() []any {
+	return []any{&m.OfferId, &m.StaffId, &m.StaffName, &m.Specialty, &m.ServiceId, &m.ServiceName, &m.DurationMin, &m.Price, &m.Currency, &m.PaymentRequired}
+}
 
 func (m *BookableService) IsNil() bool { return m == nil }
 
 func (m *BookableService) EncodeFields(w model.FieldWriter) {
-	if m.OfferId != "" { w.String("offer_id", m.OfferId) }
-	if m.StaffId != "" { w.String("staff_id", m.StaffId) }
-	if m.StaffName != "" { w.String("staff_name", m.StaffName) }
-	if m.Specialty != "" { w.String("specialty", m.Specialty) }
-	if m.ServiceId != "" { w.String("service_id", m.ServiceId) }
-	if m.ServiceName != "" { w.String("service_name", m.ServiceName) }
-	if m.DurationMin != 0 { w.Int("duration_min", m.DurationMin) }
-	if m.Price != 0 { w.Float("price", m.Price) }
-	if m.Currency != "" { w.String("currency", m.Currency) }
-	if m.PaymentRequired { w.Bool("payment_required", m.PaymentRequired) }
+	if m.OfferId != "" {
+		w.String("offer_id", m.OfferId)
+	}
+	if m.StaffId != "" {
+		w.String("staff_id", m.StaffId)
+	}
+	if m.StaffName != "" {
+		w.String("staff_name", m.StaffName)
+	}
+	if m.Specialty != "" {
+		w.String("specialty", m.Specialty)
+	}
+	if m.ServiceId != "" {
+		w.String("service_id", m.ServiceId)
+	}
+	if m.ServiceName != "" {
+		w.String("service_name", m.ServiceName)
+	}
+	if m.DurationMin != 0 {
+		w.Int("duration_min", m.DurationMin)
+	}
+	if m.Price != 0 {
+		w.Float("price", m.Price)
+	}
+	if m.Currency != "" {
+		w.String("currency", m.Currency)
+	}
+	if m.PaymentRequired {
+		w.Bool("payment_required", m.PaymentRequired)
+	}
 }
 
 func (m *BookableService) DecodeFields(r model.FieldReader) {
-	if v, ok := r.String("offer_id"); ok { m.OfferId = v }
-	if v, ok := r.String("staff_id"); ok { m.StaffId = v }
-	if v, ok := r.String("staff_name"); ok { m.StaffName = v }
-	if v, ok := r.String("specialty"); ok { m.Specialty = v }
-	if v, ok := r.String("service_id"); ok { m.ServiceId = v }
-	if v, ok := r.String("service_name"); ok { m.ServiceName = v }
-	if v, ok := r.Int("duration_min"); ok { m.DurationMin = v }
-	if v, ok := r.Float("price"); ok { m.Price = v }
-	if v, ok := r.String("currency"); ok { m.Currency = v }
-	if v, ok := r.Bool("payment_required"); ok { m.PaymentRequired = v }
+	if v, ok := r.String("offer_id"); ok {
+		m.OfferId = v
+	}
+	if v, ok := r.String("staff_id"); ok {
+		m.StaffId = v
+	}
+	if v, ok := r.String("staff_name"); ok {
+		m.StaffName = v
+	}
+	if v, ok := r.String("specialty"); ok {
+		m.Specialty = v
+	}
+	if v, ok := r.String("service_id"); ok {
+		m.ServiceId = v
+	}
+	if v, ok := r.String("service_name"); ok {
+		m.ServiceName = v
+	}
+	if v, ok := r.Int("duration_min"); ok {
+		m.DurationMin = v
+	}
+	if v, ok := r.Float("price"); ok {
+		m.Price = v
+	}
+	if v, ok := r.String("currency"); ok {
+		m.Currency = v
+	}
+	if v, ok := r.Bool("payment_required"); ok {
+		m.PaymentRequired = v
+	}
 }
 
 type BookableServiceList []*BookableService
 
-func (s *BookableServiceList) Len() int             { return len(*s) }
+func (s *BookableServiceList) Len() int               { return len(*s) }
 func (s *BookableServiceList) At(i int) model.Fielder { return (*s)[i] }
-func (s *BookableServiceList) Append() model.Fielder  { v := &BookableService{}; *s = append(*s, v); return v }
-func (s *BookableServiceList) IsNil() bool          { return s == nil }
+func (s *BookableServiceList) Append() model.Fielder {
+	v := &BookableService{}
+	*s = append(*s, v)
+	return v
+}
+func (s *BookableServiceList) IsNil() bool                      { return s == nil }
 func (s *BookableServiceList) EncodeFields(_ model.FieldWriter) {}
 func (s *BookableServiceList) DecodeFields(_ model.FieldReader) {}
 
@@ -1297,14 +1783,14 @@ func (*BookableService) Allow() model.Action     { return BookableServiceModel.A
 func (*BookableServiceList) Allow() model.Action { return BookableServiceModel.Allow }
 
 type BookableSlot struct {
-	StartUtc time.Unix
-	EndUtc time.Unix
-	StaffId string
-	OfferId string
-	Taken bool
-	ServiceId string
-	From int64
-	To int64
+	StartUtc     time.Unix
+	EndUtc       time.Unix
+	StaffId      string
+	OfferId      string
+	Taken        bool
+	ServiceId    string
+	From         int64
+	To           int64
 	IncludeTaken bool
 }
 
@@ -1312,40 +1798,78 @@ func (m *BookableSlot) ModelName() string { return "bookable_slot" }
 
 func (m *BookableSlot) Schema() []model.Field { return BookableSlotModel.Fields }
 
-func (m *BookableSlot) Pointers() []any { return []any{(*int64)(&m.StartUtc), (*int64)(&m.EndUtc), &m.StaffId, &m.OfferId, &m.Taken, &m.ServiceId, &m.From, &m.To, &m.IncludeTaken} }
+func (m *BookableSlot) Pointers() []any {
+	return []any{(*int64)(&m.StartUtc), (*int64)(&m.EndUtc), &m.StaffId, &m.OfferId, &m.Taken, &m.ServiceId, &m.From, &m.To, &m.IncludeTaken}
+}
 
 func (m *BookableSlot) IsNil() bool { return m == nil }
 
 func (m *BookableSlot) EncodeFields(w model.FieldWriter) {
-	if m.StartUtc != 0 { w.Int("start_utc", int64(m.StartUtc)) }
-	if m.EndUtc != 0 { w.Int("end_utc", int64(m.EndUtc)) }
-	if m.StaffId != "" { w.String("staff_id", m.StaffId) }
-	if m.OfferId != "" { w.String("offer_id", m.OfferId) }
-	if m.Taken { w.Bool("taken", m.Taken) }
-	if m.ServiceId != "" { w.String("service_id", m.ServiceId) }
-	if m.From != 0 { w.Int("from", m.From) }
-	if m.To != 0 { w.Int("to", m.To) }
-	if m.IncludeTaken { w.Bool("include_taken", m.IncludeTaken) }
+	if m.StartUtc != 0 {
+		w.Int("start_utc", int64(m.StartUtc))
+	}
+	if m.EndUtc != 0 {
+		w.Int("end_utc", int64(m.EndUtc))
+	}
+	if m.StaffId != "" {
+		w.String("staff_id", m.StaffId)
+	}
+	if m.OfferId != "" {
+		w.String("offer_id", m.OfferId)
+	}
+	if m.Taken {
+		w.Bool("taken", m.Taken)
+	}
+	if m.ServiceId != "" {
+		w.String("service_id", m.ServiceId)
+	}
+	if m.From != 0 {
+		w.Int("from", m.From)
+	}
+	if m.To != 0 {
+		w.Int("to", m.To)
+	}
+	if m.IncludeTaken {
+		w.Bool("include_taken", m.IncludeTaken)
+	}
 }
 
 func (m *BookableSlot) DecodeFields(r model.FieldReader) {
-	if v, ok := r.Int("start_utc"); ok { m.StartUtc = time.Unix(v) }
-	if v, ok := r.Int("end_utc"); ok { m.EndUtc = time.Unix(v) }
-	if v, ok := r.String("staff_id"); ok { m.StaffId = v }
-	if v, ok := r.String("offer_id"); ok { m.OfferId = v }
-	if v, ok := r.Bool("taken"); ok { m.Taken = v }
-	if v, ok := r.String("service_id"); ok { m.ServiceId = v }
-	if v, ok := r.Int("from"); ok { m.From = v }
-	if v, ok := r.Int("to"); ok { m.To = v }
-	if v, ok := r.Bool("include_taken"); ok { m.IncludeTaken = v }
+	if v, ok := r.Int("start_utc"); ok {
+		m.StartUtc = time.Unix(v)
+	}
+	if v, ok := r.Int("end_utc"); ok {
+		m.EndUtc = time.Unix(v)
+	}
+	if v, ok := r.String("staff_id"); ok {
+		m.StaffId = v
+	}
+	if v, ok := r.String("offer_id"); ok {
+		m.OfferId = v
+	}
+	if v, ok := r.Bool("taken"); ok {
+		m.Taken = v
+	}
+	if v, ok := r.String("service_id"); ok {
+		m.ServiceId = v
+	}
+	if v, ok := r.Int("from"); ok {
+		m.From = v
+	}
+	if v, ok := r.Int("to"); ok {
+		m.To = v
+	}
+	if v, ok := r.Bool("include_taken"); ok {
+		m.IncludeTaken = v
+	}
 }
 
 type BookableSlotList []*BookableSlot
 
-func (s *BookableSlotList) Len() int             { return len(*s) }
-func (s *BookableSlotList) At(i int) model.Fielder { return (*s)[i] }
-func (s *BookableSlotList) Append() model.Fielder  { v := &BookableSlot{}; *s = append(*s, v); return v }
-func (s *BookableSlotList) IsNil() bool          { return s == nil }
+func (s *BookableSlotList) Len() int                         { return len(*s) }
+func (s *BookableSlotList) At(i int) model.Fielder           { return (*s)[i] }
+func (s *BookableSlotList) Append() model.Fielder            { v := &BookableSlot{}; *s = append(*s, v); return v }
+func (s *BookableSlotList) IsNil() bool                      { return s == nil }
 func (s *BookableSlotList) EncodeFields(_ model.FieldWriter) {}
 func (s *BookableSlotList) DecodeFields(_ model.FieldReader) {}
 
@@ -1357,7 +1881,7 @@ func (*BookableSlot) Allow() model.Action     { return BookableSlotModel.Allow }
 func (*BookableSlotList) Allow() model.Action { return BookableSlotModel.Allow }
 
 type StaffOption struct {
-	Id string
+	Id   string
 	Name string
 }
 
@@ -1370,21 +1894,29 @@ func (m *StaffOption) Pointers() []any { return []any{&m.Id, &m.Name} }
 func (m *StaffOption) IsNil() bool { return m == nil }
 
 func (m *StaffOption) EncodeFields(w model.FieldWriter) {
-	if m.Id != "" { w.String("id", m.Id) }
-	if m.Name != "" { w.String("name", m.Name) }
+	if m.Id != "" {
+		w.String("id", m.Id)
+	}
+	if m.Name != "" {
+		w.String("name", m.Name)
+	}
 }
 
 func (m *StaffOption) DecodeFields(r model.FieldReader) {
-	if v, ok := r.String("id"); ok { m.Id = v }
-	if v, ok := r.String("name"); ok { m.Name = v }
+	if v, ok := r.String("id"); ok {
+		m.Id = v
+	}
+	if v, ok := r.String("name"); ok {
+		m.Name = v
+	}
 }
 
 type StaffOptionList []*StaffOption
 
-func (s *StaffOptionList) Len() int             { return len(*s) }
-func (s *StaffOptionList) At(i int) model.Fielder { return (*s)[i] }
-func (s *StaffOptionList) Append() model.Fielder  { v := &StaffOption{}; *s = append(*s, v); return v }
-func (s *StaffOptionList) IsNil() bool          { return s == nil }
+func (s *StaffOptionList) Len() int                         { return len(*s) }
+func (s *StaffOptionList) At(i int) model.Fielder           { return (*s)[i] }
+func (s *StaffOptionList) Append() model.Fielder            { v := &StaffOption{}; *s = append(*s, v); return v }
+func (s *StaffOptionList) IsNil() bool                      { return s == nil }
 func (s *StaffOptionList) EncodeFields(_ model.FieldWriter) {}
 func (s *StaffOptionList) DecodeFields(_ model.FieldReader) {}
 
@@ -1395,11 +1927,205 @@ func (m *StaffOption) Validate(action byte) error {
 func (*StaffOption) Allow() model.Action     { return StaffOptionModel.Allow }
 func (*StaffOptionList) Allow() model.Action { return StaffOptionModel.Allow }
 
+type DeskReservation struct {
+	Id              string
+	Date            string
+	StaffId         string
+	Status          string
+	ReservationTime int64
+	TimeLabel       string
+	PatientName     string
+	PatientDocument string
+	StaffName       string
+	ServiceName     string
+	Notes           string
+}
+
+func (m *DeskReservation) ModelName() string { return "desk_reservation" }
+
+func (m *DeskReservation) Wire() bool { return true }
+
+func (m *DeskReservation) Schema() []model.Field { return DeskReservationModel.Fields }
+
+func (m *DeskReservation) Pointers() []any {
+	return []any{&m.Id, &m.Date, &m.StaffId, &m.Status, &m.ReservationTime, &m.TimeLabel, &m.PatientName, &m.PatientDocument, &m.StaffName, &m.ServiceName, &m.Notes}
+}
+
+func (m *DeskReservation) IsNil() bool { return m == nil }
+
+func (m *DeskReservation) EncodeFields(w model.FieldWriter) {
+	if m.Id != "" {
+		w.String("id", m.Id)
+	}
+	if m.Date != "" {
+		w.String("date", m.Date)
+	}
+	if m.StaffId != "" {
+		w.String("staff_id", m.StaffId)
+	}
+	if m.Status != "" {
+		w.String("status", m.Status)
+	}
+	if m.ReservationTime != 0 {
+		w.Int("reservation_time", m.ReservationTime)
+	}
+	if m.TimeLabel != "" {
+		w.String("time_label", m.TimeLabel)
+	}
+	if m.PatientName != "" {
+		w.String("patient_name", m.PatientName)
+	}
+	if m.PatientDocument != "" {
+		w.String("patient_document", m.PatientDocument)
+	}
+	if m.StaffName != "" {
+		w.String("staff_name", m.StaffName)
+	}
+	if m.ServiceName != "" {
+		w.String("service_name", m.ServiceName)
+	}
+	if m.Notes != "" {
+		w.String("notes", m.Notes)
+	}
+}
+
+func (m *DeskReservation) DecodeFields(r model.FieldReader) {
+	if v, ok := r.String("id"); ok {
+		m.Id = v
+	}
+	if v, ok := r.String("date"); ok {
+		m.Date = v
+	}
+	if v, ok := r.String("staff_id"); ok {
+		m.StaffId = v
+	}
+	if v, ok := r.String("status"); ok {
+		m.Status = v
+	}
+	if v, ok := r.Int("reservation_time"); ok {
+		m.ReservationTime = v
+	}
+	if v, ok := r.String("time_label"); ok {
+		m.TimeLabel = v
+	}
+	if v, ok := r.String("patient_name"); ok {
+		m.PatientName = v
+	}
+	if v, ok := r.String("patient_document"); ok {
+		m.PatientDocument = v
+	}
+	if v, ok := r.String("staff_name"); ok {
+		m.StaffName = v
+	}
+	if v, ok := r.String("service_name"); ok {
+		m.ServiceName = v
+	}
+	if v, ok := r.String("notes"); ok {
+		m.Notes = v
+	}
+}
+
+type DeskReservationList []*DeskReservation
+
+func (s *DeskReservationList) Len() int               { return len(*s) }
+func (s *DeskReservationList) At(i int) model.Fielder { return (*s)[i] }
+func (s *DeskReservationList) Append() model.Fielder {
+	v := &DeskReservation{}
+	*s = append(*s, v)
+	return v
+}
+func (s *DeskReservationList) IsNil() bool                      { return s == nil }
+func (s *DeskReservationList) EncodeFields(_ model.FieldWriter) {}
+func (s *DeskReservationList) DecodeFields(_ model.FieldReader) {}
+
+func (m *DeskReservation) Validate(action byte) error {
+	return model.ValidateFields(action, m)
+}
+
+type ServiceOption struct {
+	Id   string
+	Name string
+}
+
+func (m *ServiceOption) ModelName() string { return "service_option" }
+
+func (m *ServiceOption) Wire() bool { return true }
+
+func (m *ServiceOption) Schema() []model.Field { return ServiceOptionModel.Fields }
+
+func (m *ServiceOption) Pointers() []any { return []any{&m.Id, &m.Name} }
+
+func (m *ServiceOption) IsNil() bool { return m == nil }
+
+func (m *ServiceOption) EncodeFields(w model.FieldWriter) {
+	if m.Id != "" {
+		w.String("id", m.Id)
+	}
+	if m.Name != "" {
+		w.String("name", m.Name)
+	}
+}
+
+func (m *ServiceOption) DecodeFields(r model.FieldReader) {
+	if v, ok := r.String("id"); ok {
+		m.Id = v
+	}
+	if v, ok := r.String("name"); ok {
+		m.Name = v
+	}
+}
+
+type ServiceOptionList []*ServiceOption
+
+func (s *ServiceOptionList) Len() int               { return len(*s) }
+func (s *ServiceOptionList) At(i int) model.Fielder { return (*s)[i] }
+func (s *ServiceOptionList) Append() model.Fielder {
+	v := &ServiceOption{}
+	*s = append(*s, v)
+	return v
+}
+func (s *ServiceOptionList) IsNil() bool                      { return s == nil }
+func (s *ServiceOptionList) EncodeFields(_ model.FieldWriter) {}
+func (s *ServiceOptionList) DecodeFields(_ model.FieldReader) {}
+
+func (m *ServiceOption) Validate(action byte) error {
+	return model.ValidateFields(action, m)
+}
+
+func (m *ServiceOption) Item() model.Item {
+	return model.Item{ID: m.Id, Label: m.Name}
+}
+
+var ServiceOption_ = struct {
+	Id   string
+	Name string
+}{
+	Id:   "id",
+	Name: "name",
+}
+
+func ReadOneServiceOption(qb *orm.QB, model *ServiceOption) (*ServiceOption, error) {
+	err := qb.ReadOne()
+	if err != nil {
+		return nil, err
+	}
+	return model, nil
+}
+
+func ReadAllServiceOption(qb *orm.QB) (ServiceOptionList, error) {
+	var results ServiceOptionList
+	err := qb.ReadAll(
+		func() model.Model { return &ServiceOption{} },
+		func(m model.Model) { results = append(results, m.(*ServiceOption)) },
+	)
+	return results, err
+}
+
 type ClosureOption struct {
-	Date string
+	Date      string
 	IsHoliday bool
-	From int64
-	To int64
+	From      int64
+	To        int64
 }
 
 func (m *ClosureOption) ModelName() string { return "closure_option" }
@@ -1411,25 +2137,45 @@ func (m *ClosureOption) Pointers() []any { return []any{&m.Date, &m.IsHoliday, &
 func (m *ClosureOption) IsNil() bool { return m == nil }
 
 func (m *ClosureOption) EncodeFields(w model.FieldWriter) {
-	if m.Date != "" { w.String("date", m.Date) }
-	if m.IsHoliday { w.Bool("is_holiday", m.IsHoliday) }
-	if m.From != 0 { w.Int("from", m.From) }
-	if m.To != 0 { w.Int("to", m.To) }
+	if m.Date != "" {
+		w.String("date", m.Date)
+	}
+	if m.IsHoliday {
+		w.Bool("is_holiday", m.IsHoliday)
+	}
+	if m.From != 0 {
+		w.Int("from", m.From)
+	}
+	if m.To != 0 {
+		w.Int("to", m.To)
+	}
 }
 
 func (m *ClosureOption) DecodeFields(r model.FieldReader) {
-	if v, ok := r.String("date"); ok { m.Date = v }
-	if v, ok := r.Bool("is_holiday"); ok { m.IsHoliday = v }
-	if v, ok := r.Int("from"); ok { m.From = v }
-	if v, ok := r.Int("to"); ok { m.To = v }
+	if v, ok := r.String("date"); ok {
+		m.Date = v
+	}
+	if v, ok := r.Bool("is_holiday"); ok {
+		m.IsHoliday = v
+	}
+	if v, ok := r.Int("from"); ok {
+		m.From = v
+	}
+	if v, ok := r.Int("to"); ok {
+		m.To = v
+	}
 }
 
 type ClosureOptionList []*ClosureOption
 
-func (s *ClosureOptionList) Len() int             { return len(*s) }
+func (s *ClosureOptionList) Len() int               { return len(*s) }
 func (s *ClosureOptionList) At(i int) model.Fielder { return (*s)[i] }
-func (s *ClosureOptionList) Append() model.Fielder  { v := &ClosureOption{}; *s = append(*s, v); return v }
-func (s *ClosureOptionList) IsNil() bool          { return s == nil }
+func (s *ClosureOptionList) Append() model.Fielder {
+	v := &ClosureOption{}
+	*s = append(*s, v)
+	return v
+}
+func (s *ClosureOptionList) IsNil() bool                      { return s == nil }
 func (s *ClosureOptionList) EncodeFields(_ model.FieldWriter) {}
 func (s *ClosureOptionList) DecodeFields(_ model.FieldReader) {}
 
@@ -1451,11 +2197,11 @@ func (m *Module) Definition() model.ModuleDefinition { return Definition }
 // MountOperations offers every entity of the module: the actions its model allows, with crud's validation and the rules written in rule_*.go.
 func (m *Module) MountOperations(reg crud.Registry) {
 	reg.AddStoredEntity(crud.StoredEntity{
-		Model: &EmployeeServiceConfig{},
+		Model:   &EmployeeServiceConfig{},
 		NewList: func() model.ModelSlice { return &EmployeeServiceConfigList{} },
-		Store: m.StoreEmployeeServiceConfig(),
-		Rules: EmployeeServiceConfigModel.Rules,
-		MFA: EmployeeServiceConfigModel.MFA,
+		Store:   m.StoreEmployeeServiceConfig(),
+		Rules:   EmployeeServiceConfigModel.Rules,
+		MFA:     EmployeeServiceConfigModel.MFA,
 		Create: func(a crud.CurrentUser, tx crud.Tx, rec model.Model) (crud.RuleAnswer, error) {
 			return rec.(*EmployeeServiceConfig).Create(a, tx, m)
 		},
@@ -1467,11 +2213,11 @@ func (m *Module) MountOperations(reg crud.Registry) {
 		},
 	})
 	reg.AddStoredEntity(crud.StoredEntity{
-		Model: &WorkCalendarConfig{},
+		Model:   &WorkCalendarConfig{},
 		NewList: func() model.ModelSlice { return &WorkCalendarConfigList{} },
-		Store: m.StoreWorkCalendarConfig(),
-		Rules: WorkCalendarConfigModel.Rules,
-		MFA: WorkCalendarConfigModel.MFA,
+		Store:   m.StoreWorkCalendarConfig(),
+		Rules:   WorkCalendarConfigModel.Rules,
+		MFA:     WorkCalendarConfigModel.MFA,
 		Create: func(a crud.CurrentUser, tx crud.Tx, rec model.Model) (crud.RuleAnswer, error) {
 			return rec.(*WorkCalendarConfig).Create(a, tx, m)
 		},
@@ -1483,11 +2229,11 @@ func (m *Module) MountOperations(reg crud.Registry) {
 		},
 	})
 	reg.AddStoredEntity(crud.StoredEntity{
-		Model: &WorkCalendarBlock{},
+		Model:   &WorkCalendarBlock{},
 		NewList: func() model.ModelSlice { return &WorkCalendarBlockList{} },
-		Store: m.StoreWorkCalendarBlock(),
-		Rules: WorkCalendarBlockModel.Rules,
-		MFA: WorkCalendarBlockModel.MFA,
+		Store:   m.StoreWorkCalendarBlock(),
+		Rules:   WorkCalendarBlockModel.Rules,
+		MFA:     WorkCalendarBlockModel.MFA,
 		Create: func(a crud.CurrentUser, tx crud.Tx, rec model.Model) (crud.RuleAnswer, error) {
 			return rec.(*WorkCalendarBlock).Create(a, tx, m)
 		},
@@ -1502,11 +2248,11 @@ func (m *Module) MountOperations(reg crud.Registry) {
 		},
 	})
 	reg.AddStoredEntity(crud.StoredEntity{
-		Model: &WorkCalendarException{},
+		Model:   &WorkCalendarException{},
 		NewList: func() model.ModelSlice { return &WorkCalendarExceptionList{} },
-		Store: m.StoreWorkCalendarException(),
-		Rules: WorkCalendarExceptionModel.Rules,
-		MFA: WorkCalendarExceptionModel.MFA,
+		Store:   m.StoreWorkCalendarException(),
+		Rules:   WorkCalendarExceptionModel.Rules,
+		MFA:     WorkCalendarExceptionModel.MFA,
 		Create: func(a crud.CurrentUser, tx crud.Tx, rec model.Model) (crud.RuleAnswer, error) {
 			return rec.(*WorkCalendarException).Create(a, tx, m)
 		},
@@ -1518,11 +2264,11 @@ func (m *Module) MountOperations(reg crud.Registry) {
 		},
 	})
 	reg.AddStoredEntity(crud.StoredEntity{
-		Model: &Reservation{},
+		Model:   &Reservation{},
 		NewList: func() model.ModelSlice { return &ReservationList{} },
-		Store: m.StoreReservation(),
-		Rules: ReservationModel.Rules,
-		MFA: ReservationModel.MFA,
+		Store:   m.StoreReservation(),
+		Rules:   ReservationModel.Rules,
+		MFA:     ReservationModel.MFA,
 		Create: func(a crud.CurrentUser, tx crud.Tx, rec model.Model) (crud.RuleAnswer, error) {
 			return rec.(*Reservation).Create(a, tx, m)
 		},
@@ -1531,21 +2277,21 @@ func (m *Module) MountOperations(reg crud.Registry) {
 		},
 	})
 	reg.AddStoredEntity(crud.StoredEntity{
-		Model: &ReservationOverbooking{},
+		Model:   &ReservationOverbooking{},
 		NewList: func() model.ModelSlice { return &ReservationOverbookingList{} },
-		Store: m.StoreReservationOverbooking(),
-		Rules: ReservationOverbookingModel.Rules,
-		MFA: ReservationOverbookingModel.MFA,
+		Store:   m.StoreReservationOverbooking(),
+		Rules:   ReservationOverbookingModel.Rules,
+		MFA:     ReservationOverbookingModel.MFA,
 		Create: func(a crud.CurrentUser, tx crud.Tx, rec model.Model) (crud.RuleAnswer, error) {
 			return rec.(*ReservationOverbooking).Create(a, tx, m)
 		},
 	})
 	reg.AddStoredEntity(crud.StoredEntity{
-		Model: &OnlineReservation{},
+		Model:   &OnlineReservation{},
 		NewList: func() model.ModelSlice { return &OnlineReservationList{} },
-		Store: m.StoreOnlineReservation(),
-		Rules: OnlineReservationModel.Rules,
-		MFA: OnlineReservationModel.MFA,
+		Store:   m.StoreOnlineReservation(),
+		Rules:   OnlineReservationModel.Rules,
+		MFA:     OnlineReservationModel.MFA,
 		Create: func(a crud.CurrentUser, tx crud.Tx, rec model.Model) (crud.RuleAnswer, error) {
 			return rec.(*OnlineReservation).Create(a, tx, m)
 		},
@@ -1557,21 +2303,21 @@ func (m *Module) MountOperations(reg crud.Registry) {
 		},
 	})
 	reg.AddStoredEntity(crud.StoredEntity{
-		Model: &ReservationExpiry{},
+		Model:   &ReservationExpiry{},
 		NewList: func() model.ModelSlice { return &ReservationExpiryList{} },
-		Store: m.StoreReservationExpiry(),
-		Rules: ReservationExpiryModel.Rules,
-		MFA: ReservationExpiryModel.MFA,
+		Store:   m.StoreReservationExpiry(),
+		Rules:   ReservationExpiryModel.Rules,
+		MFA:     ReservationExpiryModel.MFA,
 		Create: func(a crud.CurrentUser, tx crud.Tx, rec model.Model) (crud.RuleAnswer, error) {
 			return rec.(*ReservationExpiry).Create(a, tx, m)
 		},
 	})
 	reg.AddStoredEntity(crud.StoredEntity{
-		Model: &ConflictRecompute{},
+		Model:   &ConflictRecompute{},
 		NewList: func() model.ModelSlice { return &ConflictRecomputeList{} },
-		Store: m.StoreConflictRecompute(),
-		Rules: ConflictRecomputeModel.Rules,
-		MFA: ConflictRecomputeModel.MFA,
+		Store:   m.StoreConflictRecompute(),
+		Rules:   ConflictRecomputeModel.Rules,
+		MFA:     ConflictRecomputeModel.MFA,
 		Create: func(a crud.CurrentUser, tx crud.Tx, rec model.Model) (crud.RuleAnswer, error) {
 			return rec.(*ConflictRecompute).Create(a, tx, m)
 		},
@@ -1591,8 +2337,14 @@ func (m *Module) MountOperations(reg crud.Registry) {
 	reg.AddReadOnlyEntity(&ConflictingReservation{}, func() model.Model { return &ConflictingReservation{} }, func(a crud.CurrentUser, args crud.ReadArgs, filter model.Model) (model.ModelSlice, error) {
 		return (&ConflictingReservation{}).Read(a, filter.(*ConflictingReservation), args, m)
 	})
+	reg.AddReadOnlyEntity(&DeskReservation{}, func() model.Model { return &DeskReservation{} }, func(a crud.CurrentUser, args crud.ReadArgs, filter model.Model) (model.ModelSlice, error) {
+		return (&DeskReservation{}).Read(a, filter.(*DeskReservation), args, m)
+	})
 	reg.AddReadOnlyEntity(&StaffOption{}, func() model.Model { return &StaffOption{} }, func(a crud.CurrentUser, args crud.ReadArgs, filter model.Model) (model.ModelSlice, error) {
 		return (&StaffOption{}).Read(a, filter.(*StaffOption), args, m)
+	})
+	reg.AddReadOnlyEntity(&ServiceOption{}, func() model.Model { return &ServiceOption{} }, func(a crud.CurrentUser, args crud.ReadArgs, filter model.Model) (model.ModelSlice, error) {
+		return (&ServiceOption{}).Read(a, filter.(*ServiceOption), args, m)
 	})
 	reg.AddReadOnlyEntity(&ClosureOption{}, func() model.Model { return &ClosureOption{} }, func(a crud.CurrentUser, args crud.ReadArgs, filter model.Model) (model.ModelSlice, error) {
 		return (&ClosureOption{}).Read(a, filter.(*ClosureOption), args, m)

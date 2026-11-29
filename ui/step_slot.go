@@ -54,7 +54,12 @@ func (s *stepSlotPicker) load() {
 	s.cal.Set(nil)
 	s.hours.SetChips(nil)
 	s.extra.Set(nil)
-	from := time.MidnightUTC(time.NowUnix())
+	// Día actual en la zona de la clínica expresado como medianoche UTC (dayKey: YYYY-MM-DD 00:00 UTC), la unidad de
+	// from/to en ListServiceAvailability y business_calendar.DayLimits.
+	from, err := time.ParseDateUTC(s.f.zone.Date(time.NowUnix()))
+	if err != nil {
+		from = time.MidnightUTC(time.NowUnix())
+	}
 	filter := &ab.BookableSlot{
 		ServiceId:    s.f.offer0().ServiceId,
 		StaffId:      s.f.choice.staffID,
@@ -141,7 +146,7 @@ func (s *stepSlotPicker) showHours() {
 		if s.slotDay(sl.StartUtc) != s.day || (sl.Taken && !s.overbook) {
 			continue
 		}
-		chips = append(chips, chipgrid.Chip{Value: fmt.Convert(sl.StartUtc).String(), Label: s.slotTime(sl.StartUtc)})
+		chips = append(chips, chipgrid.Chip{Value: fmt.Convert(int64(sl.StartUtc)).String(), Label: s.slotTime(sl.StartUtc)})
 	}
 	s.hours.SetChips(chips)
 }
@@ -150,7 +155,7 @@ func (s *stepSlotPicker) showHours() {
 // hora (U6) y avanza con "2026-10-13 · 10:30".
 func (s *stepSlotPicker) pickHour(value string) {
 	for _, sl := range s.slots {
-		if fmt.Convert(sl.StartUtc).String() != value || s.slotDay(sl.StartUtc) != s.day {
+		if fmt.Convert(int64(sl.StartUtc)).String() != value || s.slotDay(sl.StartUtc) != s.day {
 			continue
 		}
 		c := &s.f.choice

@@ -33,7 +33,7 @@ var Definition = model.ModuleDefinition{
 		EmployeeServiceConfigModel, WorkCalendarConfigModel, WorkCalendarBlockModel, WorkCalendarExceptionModel,
 		ReservationModel, ReservationOverbookingModel, OnlineReservationModel, ReservationExpiryModel, ConflictRecomputeModel,
 		BookableServiceModel, BookableSlotModel, TimeSlotModel, DayLimitsModel, ConflictingReservationModel,
-		StaffOptionModel, ClosureOptionModel,
+		DeskReservationModel, StaffOptionModel, ServiceOptionModel, ClosureOptionModel,
 	},
 }
 
@@ -48,7 +48,7 @@ var EmployeeServiceConfigModel = model.Definition{
 		{Name: "id", Type: model.Text(), DB: &model.FieldDB{PK: true}, OmitEmpty: true},
 		{Name: "tenant_id", Type: model.Text(), NotNull: true, ServerOnly: true},
 		{Name: "staff_id", Type: model.Text(), Label: "Staff", NotNull: true},
-		{Name: "service_id", Type: input.Text(), Label: "Service", NotNull: true, Item: model.ItemLabel},
+		{Name: "service_id", Type: input.Select(), Label: "Service", NotNull: true, Item: model.ItemLabel, Options: &ServiceOptionModel},
 		{Name: "duration_min", Type: input.Number(), Label: "Duration (minutes)"},
 		{Name: "buffer_min", Type: input.Number(), Label: "Buffer (minutes)"},
 		{Name: "price_override", Type: input.Decimal(), Label: "Price override"},
@@ -212,10 +212,10 @@ var OnlineReservationModel = model.Definition{
 		{Name: "tenant_id", Type: model.Text(), NotNull: true, ServerOnly: true},
 		{Name: "employee_service_config_id", Type: model.Text(), NotNull: true, Ref: &EmployeeServiceConfigModel, DB: &model.FieldDB{RefColumn: "id"}},
 		{Name: "slot_time_utc", Type: model.UnixTime(), NotNull: true},
-		{Name: "document_number", Type: model.Text(), NotNull: true},
-		{Name: "name", Type: model.Text(), NotNull: true},
-		{Name: "phone", Type: model.Text(), OmitEmpty: true},
-		{Name: "email", Type: model.Text(), OmitEmpty: true},
+		{Name: "document_number", Type: input.Text(), Label: "RUT or document", NotNull: true, Permitted: model.Permitted{Letters: true, Numbers: true, Extra: []rune{'-', '.'}}},
+		{Name: "name", Type: input.Text(), Label: "Full name", NotNull: true},
+		{Name: "phone", Type: input.Text(), Label: "Phone", OmitEmpty: true, Permitted: model.Permitted{Numbers: true, Spaces: true, Extra: []rune{'+', '-', '(', ')'}}},
+		{Name: "email", Type: input.Email(), Label: "Email", OmitEmpty: true},
 		{Name: "notes", Type: model.Text(), OmitEmpty: true},
 		{Name: "return_to", Type: model.Text(), OmitEmpty: true},
 		{Name: "reservation_id", Type: model.Text(), OmitEmpty: true, ServerOnly: true},
@@ -358,6 +358,40 @@ var StaffOptionModel = model.Definition{
 	Fields: model.Fields{
 		{Name: "id", Type: model.Text(), OmitEmpty: true},
 		{Name: "name", Type: model.Text(), OmitEmpty: true},
+	},
+}
+
+// DeskReservationModel es la fila enriquecida de la pantalla «Reservas» para recepción:
+// resuelve paciente, profesional y servicio en el servidor sin acoplar la UI a otros módulos.
+var DeskReservationModel = model.Definition{
+	Name:  "desk_reservation",
+	Wire:  true,
+	Allow: model.Read,
+	Rules: model.Rules{Read: model.AddMyBusinessRule},
+	Fields: model.Fields{
+		{Name: "id", Type: model.Text(), OmitEmpty: true},
+		{Name: "date", Type: model.Text(), OmitEmpty: true},
+		{Name: "staff_id", Type: model.Text(), OmitEmpty: true},
+		{Name: "status", Type: model.Text(), OmitEmpty: true},
+		{Name: "reservation_time", Type: model.Int(), OmitEmpty: true},
+		{Name: "time_label", Type: model.Text(), OmitEmpty: true},
+		{Name: "patient_name", Type: model.Text(), OmitEmpty: true},
+		{Name: "patient_document", Type: model.Text(), OmitEmpty: true},
+		{Name: "staff_name", Type: model.Text(), OmitEmpty: true},
+		{Name: "service_name", Type: model.Text(), OmitEmpty: true},
+		{Name: "notes", Type: model.Text(), OmitEmpty: true},
+	},
+}
+
+// ServiceOptionModel: los servicios activos del catálogo para elegir en «Personal → Servicios».
+var ServiceOptionModel = model.Definition{
+	Name:  "service_option",
+	Wire:  true,
+	Allow: model.Read,
+	Rules: model.Rules{Read: model.AddMyBusinessRule},
+	Fields: model.Fields{
+		{Name: "id", Type: model.Text(), OmitEmpty: true, DB: &model.FieldDB{PK: true}},
+		{Name: "name", Type: model.Text(), OmitEmpty: true, Item: model.ItemLabel},
 	},
 }
 

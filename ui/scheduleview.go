@@ -49,9 +49,17 @@ type ScheduleView struct {
 	picker      *staffPicker
 	editor      *SignalNodes
 	overbookVal *SignalString
+	loadSeq     int // descarta respuestas de un profesional anterior si el usuario cambió de selección
 }
 
 func (s *ScheduleView) Init(_ Ctx) {
+	if s.editor == nil {
+		s.editor = NewNodes()
+	}
+}
+
+// Activate recarga la lista de profesionales y su horario al abrir la pantalla (nunca en Init, antes de entrar).
+func (s *ScheduleView) Activate() {
 	if s.editor == nil {
 		s.editor = NewNodes()
 	}
@@ -59,28 +67,40 @@ func (s *ScheduleView) Init(_ Ctx) {
 }
 
 func (s *ScheduleView) reload() {
+	s.loadSeq++
+	seq := s.loadSeq
 	staffID := s.picker.sel.Get()
 	if staffID == "" {
 		s.editor.Set([]*Element{Div().Text("No hay profesionales registrados todavía.")})
 		return
 	}
+	// Limpia el editor anterior mientras carga el del profesional elegido: evita editar el horario del profesional previo.
+	s.editor.Set(nil)
 
 	var configs ab.WorkCalendarConfigList
 	readFiltered(s.caller, &ab.WorkCalendarConfig{}, &ab.WorkCalendarConfig{StaffId: staffID}, &configs, func(err error) {
+		if seq != s.loadSeq {
+			return
+		}
 		if err == nil && len(configs) > 0 {
 			s.calendar = *configs[0]
 			s.overbookVal.Set(fmt.Sprint(s.calendar.MaxOverbookPerDay))
-			s.fetchAndBuild(staffID)
+			s.fetchAndBuild(staffID, seq)
 			return
 		}
 		// Un profesional sin calendario recibe el suyo, abierto y sin sobrecupos.
 		s.overbookVal.Set("0")
 		s.calendar = ab.WorkCalendarConfig{Id: s.ids.NewID(), StaffId: staffID, IsActive: true}
-		createOne(s.caller, &s.calendar, nil, func(error) { s.fetchAndBuild(staffID) })
+		createOne(s.caller, &s.calendar, nil, func(error) {
+			if seq != s.loadSeq {
+				return
+			}
+			s.fetchAndBuild(staffID, seq)
+		})
 	})
 }
 
-func (s *ScheduleView) fetchAndBuild(staffID string) {
+func (s *ScheduleView) fetchAndBuild(staffID string, seq int) {
 	var blocks ab.WorkCalendarBlockList
 	var exceptions ab.WorkCalendarExceptionList
 	var closures ab.ClosureOptionList
@@ -89,6 +109,9 @@ func (s *ScheduleView) fetchAndBuild(staffID string) {
 	done := func() {
 		pending--
 		if pending == 0 {
+			if seq != s.loadSeq {
+				return
+			}
 			s.blocks = blocks
 			holidays, closed := splitClosures(closures)
 			s.editor.Set([]*Element{s.buildEditor(staffID, blocks, exceptions, holidays, closed)})
@@ -183,6 +206,9 @@ func (s *ScheduleView) Render() *Element {
 		Child(Label().Text("Máx. sobrecupo/día:")).
 		Child(overbookInput)
 
+	// Deck desmonta la pantalla al salir y vuelve a llamar Render() al volver: reiniciar el contenedor evita reinsertar
+	// un editor del montaje anterior; Activate() enseguida recarga y construye uno nuevo.
+	s.editor = NewNodes()
 	// La tarjeta la dibuja la app (view.Screen.Main): aquí solo el contenido.
 	return Div().Set(clsRoot.AsAttr()).Child(controls, Div().BindChildren(s.editor))
 }

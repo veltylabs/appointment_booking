@@ -13,6 +13,12 @@ const ID = "appointment_booking"
 // ese nombre en el alcance de este paquete.
 const NavLabel = "Reserva Hora"
 
+// ReservationsID y ReservationsLabel identifican la pantalla «Reservas» del mesón (listado del día y cambios de estado).
+const (
+	ReservationsID    = ID + ".list"
+	ReservationsLabel = "Reservations"
+)
+
 // PersonalID es la identidad de la pantalla compuesta Personal.
 const PersonalID = "personal"
 

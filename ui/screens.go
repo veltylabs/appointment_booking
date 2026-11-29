@@ -15,6 +15,7 @@ const (
 	labelServices = "Servicios"
 
 	descBooking        lang.Text = "Reserva de horas médicas y de atención para mesón y recepción."
+	descReservations   lang.Text = "Listado de reservas del día para confirmar, cancelar o registrar inasistencia."
 	descOnline         lang.Text = "Flujo de reserva de horas online para pacientes."
 	descPersonal       lang.Text = "Gestión de personal: horario y configuración de servicios."
 	descSchedule       lang.Text = "Configuración del horario semanal y excepciones de atención."
@@ -34,21 +35,23 @@ func Screens(d view.BrowserDeps, steps Steps) []view.Screen {
 	}
 	caller, zone, ids := d.Caller, d.Zone, d.IDs
 	scheduleScreen := view.Screen{
-		ID:         ScheduleID,
-		Label:      lang.Text(labelSchedule),
-		Icon:       PersonalID,
-		Permission: model.ResourceOf(&ab.WorkCalendarConfigModel),
-		Main:       NewScheduleView(caller, zone, ids),
-		Help:       descSchedule,
+		ID:          ScheduleID,
+		Label:       lang.Text(labelSchedule),
+		Icon:        PersonalID,
+		Permission:  model.ResourceOf(&ab.WorkCalendarConfigModel),
+		PrimaryCard: NewScheduleView(caller, zone, ids),
+		Help:        descSchedule,
 	}
 
+	svcView := NewServiceConfigView(caller)
 	servicesScreen := view.Screen{
-		ID:         PersonalServicesID,
-		Label:      lang.Text(labelServices),
-		Icon:       PersonalID,
-		Permission: model.ResourceOf(&ab.EmployeeServiceConfigModel),
-		Main:       NewServiceConfigView(caller),
-		Help:       descServicesConfig,
+		ID:            PersonalServicesID,
+		Label:         lang.Text(labelServices),
+		Icon:          PersonalID,
+		Permission:    model.ResourceOf(&ab.EmployeeServiceConfigModel),
+		PrimaryCard:   svcView,
+		SecondaryCard: svcView.(*ServiceConfigView).SecondaryCard(),
+		Help:          descServicesConfig,
 	}
 
 	personalGroup := view.Screen{
@@ -60,22 +63,31 @@ func Screens(d view.BrowserDeps, steps Steps) []view.Screen {
 	}
 
 	bookingScreen := view.Screen{
-		ID:         ID,
-		Label:      lang.Text(NavLabel),
-		Icon:       ID,
-		Permission: model.ResourceOf(&ab.ReservationModel),
-		Main:       NewBookingView(caller, zone, ids, steps),
-		Help:       descBooking,
+		ID:          ID,
+		Label:       lang.Text(NavLabel),
+		Icon:        ID,
+		Permission:  model.ResourceOf(&ab.ReservationModel),
+		PrimaryCard: NewBookingView(caller, zone, ids, steps),
+		Help:        descBooking,
+	}
+
+	reservationsScreen := view.Screen{
+		ID:          ReservationsID,
+		Label:       lang.Text(ReservationsLabel),
+		Icon:        ID,
+		Permission:  model.ResourceOf(&ab.ReservationModel),
+		PrimaryCard: NewReservationsView(caller, zone, d.Notices),
+		Help:        descReservations,
 	}
 
 	onlineScreen := view.Screen{
-		ID:         OnlineID,
-		Label:      lang.Text(OnlineLabel),
-		Icon:       ID,
-		Permission: model.ResourceOf(&ab.OnlineReservationModel),
-		Main:       newBookingFlow(caller, zone, ids, Steps{}, true),
-		Help:       descOnline,
+		ID:          OnlineID,
+		Label:       lang.Text(OnlineLabel),
+		Icon:        ID,
+		Permission:  model.ResourceOf(&ab.OnlineReservationModel),
+		PrimaryCard: newBookingFlow(caller, zone, ids, Steps{}, true),
+		Help:        descOnline,
 	}
 
-	return []view.Screen{bookingScreen, personalGroup, onlineScreen}
+	return []view.Screen{bookingScreen, reservationsScreen, personalGroup, onlineScreen}
 }
