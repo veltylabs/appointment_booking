@@ -8,7 +8,7 @@ replace (
 )
 
 require (
-	github.com/veltylabs/appointment_booking v0.3.106
+	github.com/veltylabs/appointment_booking v0.3.107
 	webtyp.com/apptest v0.0.0-00010101000000-000000000000
 	webtyp.com/components v0.8.81
 	webtyp.com/lang v0.1.22
