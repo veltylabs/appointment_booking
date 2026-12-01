@@ -2,10 +2,14 @@ package ui
 
 import (
 	ab "github.com/veltylabs/appointment_booking"
+	"webtyp.com/crud"
+	"webtyp.com/events"
 	"webtyp.com/lang"
 	"webtyp.com/model"
 	"webtyp.com/view"
 )
+
+const entityBusinessHours = "business_hours"
 
 const (
 	tabSchedule = "schedule"
@@ -34,12 +38,24 @@ func Screens(d view.BrowserDeps, steps Steps) []view.Screen {
 		panic("appointment_booking/ui: Screens: Steps.Patient or view.BrowserDeps.OpenForm is required")
 	}
 	caller, zone, ids := d.Caller, d.Zone, d.IDs
+	schedView := NewScheduleView(caller, zone, ids)
+	if d.Notices != nil {
+		if sv, ok := schedView.(*ScheduleView); ok {
+			if topic := crud.EntityChangedTopic(entityBusinessHours); topic != "" {
+				d.Notices.Subscribe(topic, func(events.Event) {
+					if sv.active {
+						sv.reload()
+					}
+				})
+			}
+		}
+	}
 	scheduleScreen := view.Screen{
 		ID:          ScheduleID,
 		Label:       lang.Text(labelSchedule),
 		Icon:        PersonalID,
 		Permission:  model.ResourceOf(&ab.WorkCalendarConfigModel),
-		PrimaryCard: NewScheduleView(caller, zone, ids),
+		PrimaryCard: schedView,
 		Help:        descSchedule,
 	}
 

@@ -49,6 +49,7 @@ type ScheduleView struct {
 	picker      *staffPicker
 	editor      *SignalNodes
 	overbookVal *SignalString
+	active      bool
 	loadSeq     int // descarta respuestas de un profesional anterior si el usuario cambió de selección
 }
 
@@ -60,6 +61,7 @@ func (s *ScheduleView) Init(_ Ctx) {
 
 // Activate recarga la lista de profesionales y su horario al abrir la pantalla (nunca en Init, antes de entrar).
 func (s *ScheduleView) Activate() {
+	s.active = true
 	if s.editor == nil {
 		s.editor = NewNodes()
 	}
