@@ -12,7 +12,7 @@ require (
 	webtyp.com/apptest v0.0.0-00010101000000-000000000000
 	webtyp.com/components v0.8.83
 	webtyp.com/lang v0.1.22
-	webtyp.com/widget v0.6.56
+	webtyp.com/widget v0.6.57
 )
 
 require (
@@ -70,7 +70,7 @@ require (
 	webtyp.com/router v0.5.11 // indirect
 	webtyp.com/screenshot v0.0.2 // indirect
 	webtyp.com/securityevent v0.0.2 // indirect
-	webtyp.com/sitec v0.2.112 // indirect
+	webtyp.com/sitec v0.2.117 // indirect
 	webtyp.com/storage v0.2.8 // indirect
 	webtyp.com/svg v0.3.43 // indirect
 	webtyp.com/time v0.6.7 // indirect
