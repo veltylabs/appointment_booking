@@ -40,7 +40,9 @@ Una acción con permiso propio es un **registro creado** en su tabla (`reservati
 
 - **Lectura de tabla:** `Search(a, filter, m)` solo agrega condiciones (`staff_id` del filtro). El filtro es la propia entidad (D52).
 - **Reserva online:** `online_reservation.Create` retiene la hora (PENDING, `HoldUntil`) y pide la llamada `Process`, que resuelve al paciente
-  y empieza el cobro en la misma petición; si falla, la reserva sigue retenida y el registro sigue `pending`.
+  y empieza el cobro en la misma petición; si falla, la reserva sigue retenida y el registro sigue `pending`. El id del pago es aleatorio
+  (`PaymentIdBytes`): vuelve en la URL de la pasarela y abre el comprobante `online_receipt` una sola vez, como la página de éxito de Stripe o
+  el comprobante de Webpay. Nada del visitante se guarda en el navegador.
 - **Conflictos:** `recomputeConflictsFor` ([service.go](../service.go)) reevalúa las reservas futuras del rango contra la agenda **actual**, con la
   misma `availableRanges` que la disponibilidad (anti-deriva). Las reglas de bloque y excepción lo corren dentro de su transacción sumando el cambio
   que `crud` todavía no escribió (`scheduleChange`). Los eventos de dominio se publican desde la regla, antes del commit (decisión conocida).

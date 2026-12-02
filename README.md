@@ -120,7 +120,8 @@ decide el módulo (el resto lo hace `crud`). Las operaciones son `router.Operati
 | `work_calendar_exception` | C R D | recalcula conflictos al crear y al borrar |
 | `reservation` | C R U | hora libre, creador = quien llama, solo cambia el `status` por la [FSM](docs/diagrams/fsm.md) |
 | `reservation_overbooking` | C R | sobrecupo con su propio permiso, tope `max_overbook_per_day` |
-| `online_reservation` | C R | retiene la hora y llama a `Process` (paciente y pago) en la misma petición |
+| `online_reservation` | C | retiene la hora y llama a `Process` (paciente y pago) en la misma petición; le da al pago un id aleatorio (128 bits). No se lee por la red: tiene nombre, documento y contacto |
+| `online_receipt` | R | lo que ve el visitante al volver del pago: profesional, servicio, hora y monto, pedido con el id del pago de la URL; una sola vez, durante `OnlineReceiptSeconds`, sin datos de la persona. La app lo abre en `Backend.Public` con `Read`, junto a `online_reservation` con `Create` |
 | `reservation_expiry` | C R | vence las `PENDING` pasadas; guarda cuántas |
 | `conflict_recompute` | C R | recalcula conflictos de un rango; guarda cuántas cambiaron |
 | `time_slot`, `day_limits`, `bookable_service`, `bookable_slot`, `conflicting_reservation`, `staff_option`, `closure_option` | R | modelos de lectura sin tabla |

@@ -43,7 +43,12 @@ func (p *OnlineReservation) Create(a crud.CurrentUser, tx crud.Tx, m *Module) (c
 	if err := tx.Create(&res); err != nil {
 		return crud.RuleAnswer{}, err
 	}
+	paymentId, err := newPaymentId() // aleatorio: viaja en la URL de vuelta y abre el comprobante (online_receipt)
+	if err != nil {
+		return crud.RuleAnswer{}, err
+	}
 	p.ReservationId = res.Id
+	p.PaymentId = paymentId
 	p.Status = OnlinePending
 	return crud.ApplyAndPublish(OnlineReservationProcess{}), nil
 }

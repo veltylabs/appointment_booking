@@ -4,6 +4,7 @@ go 1.26.8
 
 require (
 	webtyp.com/components v0.8.85
+	webtyp.com/crypto v0.0.33
 	webtyp.com/css v0.4.37
 	webtyp.com/ddl v0.0.59
 	webtyp.com/dom v0.13.34
@@ -32,6 +33,7 @@ require (
 )
 
 require (
+	webtyp.com/base64 v0.0.6 // indirect
 	webtyp.com/color v0.1.3 // indirect
 	webtyp.com/country v0.0.2 // indirect
 	webtyp.com/escape v0.1.0 // indirect

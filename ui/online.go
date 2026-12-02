@@ -2,9 +2,8 @@ package ui
 
 import (
 	"webtyp.com/dom"
-	"webtyp.com/fmt"
 
-	. "webtyp.com/dom"
+	ab "github.com/veltylabs/appointment_booking"
 )
 
 // OnlineID es la pantalla de reserva online (paciente invitado); también es el
@@ -23,17 +22,22 @@ const (
 )
 
 // showReturn muestra el resultado de un pago online al volver de la pasarela
-// (diagrama §8, R2).
+// (diagrama §8, R2). Lo reservado (profesional, servicio, hora, monto) lo da
+// el servidor con el id aleatorio del pago (online_receipt, una sola vez): nada
+// del visitante queda guardado en el equipo, como en la página de éxito de
+// Stripe o el comprobante de Webpay.
 func (f *BookingFlow) showReturn(paymentID, status string) {
-	summary, _ := LocalStorageGet(pendingSummaryKey)
-	_ = LocalStorageDel(pendingSummaryKey)
 	switch status {
 	case StatusPaid:
-		var lines []string
-		if summary != "" {
-			lines = fmt.Split(summary, lineSeparator)
-		}
-		f.show(f.finalPanel(textBookingConfirmed, lines, textNewBooking))
+		var receipts ab.OnlineReceiptList
+		readFiltered(f.caller, &ab.OnlineReceipt{}, &ab.OnlineReceipt{PaymentId: paymentID}, &receipts, func(err error) {
+			var lines []string
+			if err == nil && len(receipts) == 1 && receipts[0] != nil {
+				r := receipts[0]
+				lines = []string{r.StaffName, r.ServiceName, f.slotLabel(r.SlotTimeUtc), priceLabel(r.Price, r.Currency)}
+			}
+			f.show(f.finalPanel(textBookingConfirmed, lines, textNewBooking)) // ya mostrado o vencido: solo el título
+		})
 	case StatusCancelled, StatusExpired, StatusFailed:
 		f.show(f.finalPanel(textPaymentIncomplete, nil, textStartAgain))
 	default:

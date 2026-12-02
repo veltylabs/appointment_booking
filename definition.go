@@ -16,6 +16,7 @@ const (
 )
 const (
 	OnlineHoldSeconds    time.Unix = 900 // la hora online queda retenida 15 min
+	OnlineReceiptSeconds time.Unix = 3600 // el comprobante de la vuelta del pago se puede pedir durante 1 h desde la reserva
 	PaymentWindowSeconds time.Unix = 600 // mínimo de retención restante para empezar a pagar
 	MaxOnlineHolds                 = 2   // retenciones online activas por paciente
 )
@@ -31,7 +32,7 @@ var Definition = model.ModuleDefinition{
 	Name: "appointment_booking",
 	Entities: []model.Definition{
 		EmployeeServiceConfigModel, WorkCalendarConfigModel, WorkCalendarBlockModel, WorkCalendarExceptionModel,
-		ReservationModel, ReservationOverbookingModel, OnlineReservationModel, ReservationExpiryModel, ConflictRecomputeModel,
+		ReservationModel, ReservationOverbookingModel, OnlineReservationModel, OnlineReceiptModel, ReservationExpiryModel, ConflictRecomputeModel,
 		BookableServiceModel, BookableSlotModel, TimeSlotModel, DayLimitsModel, ConflictingReservationModel,
 		DeskReservationModel, StaffOptionModel, ServiceOptionModel, ClosureOptionModel,
 	},
@@ -201,12 +202,13 @@ var ReservationOverbookingModel = model.Definition{
 }
 
 // OnlineReservationModel es el pedido del visitante: es público (la app lo abre en Backend.Public con
-// Create y Read). Crearlo retiene la hora; la llamada externa Process resuelve al paciente por su
-// documento y empieza el cobro, todo en la misma petición.
+// Create). Crearlo retiene la hora; la llamada externa Process resuelve al paciente por su documento y
+// empieza el cobro, todo en la misma petición. No se lee por la red: tiene nombre, documento y contacto
+// de la persona; lo que el visitante ve al volver del pago es online_receipt.
 var OnlineReservationModel = model.Definition{
 	Name:  "online_reservation",
-	Allow: model.Create | model.Read,
-	Rules: model.Rules{Create: model.AddMyBusinessRule, Read: model.HaveNoBusinessRule},
+	Allow: model.Create,
+	Rules: model.Rules{Create: model.AddMyBusinessRule},
 	Fields: model.Fields{
 		{Name: "id", Type: model.Text(), DB: &model.FieldDB{PK: true}, OmitEmpty: true},
 		{Name: "tenant_id", Type: model.Text(), NotNull: true, ServerOnly: true},
@@ -226,10 +228,29 @@ var OnlineReservationModel = model.Definition{
 		{Name: "pay_token", Type: model.Text(), OmitEmpty: true, ServerOnly: true},
 		{Name: "status", Type: model.Text(), OmitEmpty: true, ServerOnly: true},
 		{Name: "failure", Type: model.Text(), OmitEmpty: true, ServerOnly: true},
+		{Name: "receipt_shown", Type: model.Bool(), OmitEmpty: true, ServerOnly: true},
 		{Name: "created_at", Type: model.NanoTime(), OmitEmpty: true, ServerOnly: true},
 	},
 	ExternalCalls: []model.ExternalCallDefinition{
 		{Name: "Process", Mode: model.WaitForReply, MaxWaitSeconds: 10},
+	},
+}
+
+// OnlineReceiptModel es el comprobante que ve el visitante al volver de la pasarela, como la página de éxito de
+// Stripe o el comprobante de Webpay: se pide con el id del pago que trae la URL (aleatorio, PaymentIdBytes), sirve una
+// sola vez y solo durante OnlineReceiptSeconds, y no lleva nada de la persona (nombre, documento, contacto). Es
+// público: la app lo abre en Backend.Public con Read, junto a online_reservation.
+var OnlineReceiptModel = model.Definition{
+	Name:  "online_receipt",
+	Allow: model.Read,
+	Rules: model.Rules{Read: model.AddMyBusinessRule},
+	Fields: model.Fields{
+		{Name: "payment_id", Type: model.Text(), OmitEmpty: true, Permitted: model.Permitted{Letters: true, Numbers: true, Extra: []rune{'-', '_'}, Maximum: 26}},
+		{Name: "staff_name", Type: model.Text(), OmitEmpty: true},
+		{Name: "service_name", Type: model.Text(), OmitEmpty: true},
+		{Name: "slot_time_utc", Type: model.UnixTime(), OmitEmpty: true},
+		{Name: "price", Type: model.Float(), OmitEmpty: true},
+		{Name: "currency", Type: model.Text(), OmitEmpty: true},
 	},
 }
 

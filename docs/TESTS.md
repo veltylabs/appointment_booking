@@ -15,6 +15,10 @@ funciones internas. El doble de la cola de llamadas externas es [queue_double_te
 | [TestOnline_HoldThenProcess](../tests/online_test.go) | La reserva online retiene la hora y `Process` resuelve paciente y pago en la petición |
 | [TestOnline_WithoutPaymentsPort](../tests/online_test.go) | Sin puerto de pagos el registro queda `done`, con paciente y sin `payment_url` |
 | [TestOnline_PaymentFailureKeepsHold](../tests/online_test.go) | Si el pago falla, la cola guarda la causa, el registro sigue `pending` y la hora sigue retenida |
+| [TestOnline_NotReadableOverTheNetwork](../tests/online_test.go) | `online_reservation` (nombre, documento, contacto) no se lee por la red |
+| [TestOnline_PaymentIdCannotBeGuessed](../tests/online_test.go) | El id del pago online es aleatorio (128 bits, cabe en la orden de Webpay) y no es el id de la cola |
+| [TestOnlineReceipt_ShownOnceWithoutThePerson](../tests/online_test.go) | El comprobante de la vuelta del pago responde la hora reservada una sola vez y no lleva datos de la persona |
+| [TestOnlineReceipt_UnknownIdAnswersNothing](../tests/online_test.go) | Un id vacío, el de la reserva o uno adivinado no abren ningún comprobante |
 | [TestForwardingOperationsGone](../tests/reservation_test.go) | `booking_patient` ya no está montada |
 | [TestExpiry_RecordsCount](../tests/reservation_test.go) | `reservation_expiry` vence las `PENDING` pasadas y guarda cuántas |
 | [TestBlockDelete_ConflictsTheReservation](../tests/schedule_test.go) | Borrar el bloque que cubría una reserva la deja en `CONFLICTED` |

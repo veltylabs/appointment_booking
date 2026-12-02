@@ -18,10 +18,6 @@ const confirmAttempts = 3
 // confirmRetryMillis es la espera entre esas lecturas.
 const confirmRetryMillis = 1000
 
-// pendingSummaryKey guarda el resumen de una reserva online mientras el
-// paciente paga en la pasarela: la página se va y vuelve (diagrama §8).
-const pendingSummaryKey = OnlineID + ".pending"
-
 // stepPaymentPanel es el paso 6 (diagrama §7): mesón confirma, o cobra con
 // PaymentGateway y espera la confirmación; online paga en la pasarela.
 type stepPaymentPanel struct {
@@ -47,9 +43,6 @@ func (s *stepPaymentPanel) show() {
 	res := s.f.choice.reservation
 	switch {
 	case s.f.online: // Y1-online: la reserva online ya trae el cobro que empezó el servidor
-		o := s.f.offer()
-		lines := append(s.f.summaryLines(), priceLabel(o.Price, o.Currency))
-		_ = LocalStorageSet(pendingSummaryKey, fmt.JoinSlice(lines, lineSeparator))
 		s.body.Set([]*Element{s.onlinePayButton()})
 	case !s.f.offer().PaymentRequired: // Y2-no
 		s.body.Set([]*Element{actionButton(textConfirmBooking, s.busy, s.confirm)})
@@ -121,5 +114,3 @@ func (s *stepPaymentPanel) checkConfirmed(attempt int) {
 		})
 }
 
-// lineSeparator une las líneas del resumen guardado.
-const lineSeparator = "\n"
