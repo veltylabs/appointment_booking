@@ -37,8 +37,8 @@ require (
 	webtyp.com/ddl v0.0.59 // indirect
 	webtyp.com/definitioncheck v0.0.10 // indirect
 	webtyp.com/deploy v0.2.120 // indirect
-	webtyp.com/devbrowser v0.6.30 // indirect
-	webtyp.com/device v0.1.0 // indirect
+	webtyp.com/devbrowser v0.6.32 // indirect
+	webtyp.com/device v0.1.3 // indirect
 	webtyp.com/dom v0.13.34 // indirect
 	webtyp.com/env v0.1.5 // indirect
 	webtyp.com/escape v0.1.0 // indirect
@@ -59,6 +59,7 @@ require (
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/keyring v0.2.10 // indirect
 	webtyp.com/layout v0.3.144 // indirect
+	webtyp.com/mcp v0.3.37 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
 	webtyp.com/model v0.2.27 // indirect
 	webtyp.com/modfind v0.0.11 // indirect
@@ -67,6 +68,7 @@ require (
 	webtyp.com/postgres v0.4.48 // indirect
 	webtyp.com/pwa v0.2.24 // indirect
 	webtyp.com/router v0.5.11 // indirect
+	webtyp.com/screenshot v0.0.2 // indirect
 	webtyp.com/securityevent v0.0.2 // indirect
 	webtyp.com/sitec v0.2.112 // indirect
 	webtyp.com/storage v0.2.8 // indirect
