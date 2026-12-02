@@ -10,7 +10,7 @@ replace (
 require (
 	github.com/veltylabs/appointment_booking v0.3.108
 	webtyp.com/apptest v0.0.0-00010101000000-000000000000
-	webtyp.com/components v0.8.83
+	webtyp.com/components v0.8.84
 	webtyp.com/lang v0.1.22
 	webtyp.com/widget v0.6.57
 )
