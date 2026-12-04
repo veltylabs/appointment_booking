@@ -44,7 +44,7 @@ require (
 	webtyp.com/env v0.1.5 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/events v0.1.15 // indirect
-	webtyp.com/fetch v0.1.33 // indirect
+	webtyp.com/fetch v0.1.34 // indirect
 	webtyp.com/filepath v0.1.3 // indirect
 	webtyp.com/files v0.0.4 // indirect
 	webtyp.com/filetype v0.1.1 // indirect
@@ -54,7 +54,7 @@ require (
 	webtyp.com/goesm v0.1.3 // indirect
 	webtyp.com/html v0.0.34 // indirect
 	webtyp.com/icons v0.0.46 // indirect
-	webtyp.com/image v0.1.16 // indirect
+	webtyp.com/image v0.1.26 // indirect
 	webtyp.com/input v0.2.7 // indirect
 	webtyp.com/js v0.1.10 // indirect
 	webtyp.com/json v0.5.40 // indirect
