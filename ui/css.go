@@ -5,31 +5,31 @@ package ui
 import (
 	"webtyp.com/css"
 	"webtyp.com/widget"
-	"webtyp.com/widget/style"
+	"webtyp.com/widgetstyle"
 )
 
 // RenderCSS es el chrome de la pestaña "Horario".
 func (s *ScheduleView) RenderCSS() *css.Stylesheet {
-	return style.For(s).
+	return widgetstyle.For(s).
 		Root(
-			style.Fill(),
+			widgetstyle.Fill(),
 		).
 		Part(PartHeader,
-			style.Row(style.Space2),
-			style.CenterContent(),
+			widgetstyle.Row(widgetstyle.Space2),
+			widgetstyle.CenterContent(),
 		).
 		Stylesheet()
 }
 
 // RenderCSS es el chrome de la pestaña "Servicios".
 func (s *ServiceConfigView) RenderCSS() *css.Stylesheet {
-	return style.For(s).
+	return widgetstyle.For(s).
 		Root(
-			style.Fill(),
+			widgetstyle.Fill(),
 		).
 		Part(PartServiceHeader,
-			style.Row(style.Space2),
-			style.CenterContent(),
+			widgetstyle.Row(widgetstyle.Space2),
+			widgetstyle.CenterContent(),
 		).
 		Stylesheet()
 }
@@ -37,38 +37,38 @@ func (s *ServiceConfigView) RenderCSS() *css.Stylesheet {
 // RenderCSS es la reserva en 6 pasos: columna con aire, error y aviso
 // visibles, formularios en columna, botón principal y panel final.
 func (f *BookingFlow) RenderCSS() *css.Stylesheet {
-	return style.For(f).
+	return widgetstyle.For(f).
 		// KeepSize: dentro del panel con scroll del shell, la reserva crece con
 		// su contenido; si se encogiera, el calendario taparía los pasos de abajo.
-		Root(style.Stack(style.Space4), style.Pad(style.Space4), style.KeepSize()).
-		Part(PartFlowStep, style.Stack(style.Space3)).
-		Part(PartFlowError, style.As(style.DangerWash), style.FontSize(style.TextSm)).
-		Part(PartFlowNotice, style.FontSize(style.TextSm)).
-		Part(PartFlowField, style.Stack(style.Space1)).
-		Part(PartFlowCheck, style.Row(style.Space2)).
-		Part(PartFlowInput, style.As(style.Field), style.Round(style.RadiusMd), style.PadInline(style.Space3), style.ControlBox()).
-		Part(PartFlowActions, style.Row(style.Space2)).
-		Part(PartFlowAction, style.Button(style.Primary)).
-		When(widget.Busy, PartFlowAction, style.As(style.Inactive)).
-		Part(PartFlowTitle, style.FontSize(style.TextLg), style.FontWeight(style.WeightBold)).
-		Part(PartFlowFinal, style.Stack(style.Space3), style.As(style.Panel), style.Pad(style.Space4)).
+		Root(widgetstyle.Stack(widgetstyle.Space4), widgetstyle.Pad(widgetstyle.Space4), widgetstyle.KeepSize()).
+		Part(PartFlowStep, widgetstyle.Stack(widgetstyle.Space3)).
+		Part(PartFlowError, widgetstyle.As(widgetstyle.DangerWash), widgetstyle.FontSize(widgetstyle.TextSm)).
+		Part(PartFlowNotice, widgetstyle.FontSize(widgetstyle.TextSm)).
+		Part(PartFlowField, widgetstyle.Stack(widgetstyle.Space1)).
+		Part(PartFlowCheck, widgetstyle.Row(widgetstyle.Space2)).
+		Part(PartFlowInput, widgetstyle.As(widgetstyle.Field), widgetstyle.Round(widgetstyle.RadiusMd), widgetstyle.PadInline(widgetstyle.Space3), widgetstyle.ControlBox()).
+		Part(PartFlowActions, widgetstyle.Row(widgetstyle.Space2)).
+		Part(PartFlowAction, widgetstyle.Button(widgetstyle.Primary)).
+		When(widget.Busy, PartFlowAction, widgetstyle.As(widgetstyle.Inactive)).
+		Part(PartFlowTitle, widgetstyle.FontSize(widgetstyle.TextLg), widgetstyle.FontWeight(widgetstyle.WeightBold)).
+		Part(PartFlowFinal, widgetstyle.Stack(widgetstyle.Space3), widgetstyle.As(widgetstyle.Panel), widgetstyle.Pad(widgetstyle.Space4)).
 		Stylesheet()
 }
 
 // RenderCSS es el estilo de la pantalla «Reservas» del mesón.
 func (v *ReservationsView) RenderCSS() *css.Stylesheet {
-	return style.For(v).
-		Root(style.Stack(style.Space4), style.Pad(style.Space4), style.KeepSize()).
-		Part(PartResToolbar, style.Row(style.Space3), style.CenterContent()).
-		Part(PartResList, style.Stack(style.Space2)).
-		Part(PartResRow, style.Row(style.Space3), style.CenterContent(), style.As(style.Panel), style.Pad(style.Space3)).
-		Part(PartResInfo, style.Stack(style.Space1), style.Grow()).
-		Part(PartResTime, style.FontWeight(style.WeightBold)).
-		Part(PartResMeta, style.FontSize(style.TextSm)).
-		Part(PartResStatus, style.FontSize(style.TextSm), style.FontWeight(style.WeightBold)).
-		Part(PartResActions, style.Row(style.Space2)).
-		Part(PartResAction, style.Button(style.Subtle)).
-		Part(PartResEmpty, style.FontSize(style.TextSm)).
-		Part(PartResError, style.As(style.DangerWash), style.FontSize(style.TextSm)).
+	return widgetstyle.For(v).
+		Root(widgetstyle.Stack(widgetstyle.Space4), widgetstyle.Pad(widgetstyle.Space4), widgetstyle.KeepSize()).
+		Part(PartResToolbar, widgetstyle.Row(widgetstyle.Space3), widgetstyle.CenterContent()).
+		Part(PartResList, widgetstyle.Stack(widgetstyle.Space2)).
+		Part(PartResRow, widgetstyle.Row(widgetstyle.Space3), widgetstyle.CenterContent(), widgetstyle.As(widgetstyle.Panel), widgetstyle.Pad(widgetstyle.Space3)).
+		Part(PartResInfo, widgetstyle.Stack(widgetstyle.Space1), widgetstyle.Grow()).
+		Part(PartResTime, widgetstyle.FontWeight(widgetstyle.WeightBold)).
+		Part(PartResMeta, widgetstyle.FontSize(widgetstyle.TextSm)).
+		Part(PartResStatus, widgetstyle.FontSize(widgetstyle.TextSm), widgetstyle.FontWeight(widgetstyle.WeightBold)).
+		Part(PartResActions, widgetstyle.Row(widgetstyle.Space2)).
+		Part(PartResAction, widgetstyle.Button(widgetstyle.Subtle)).
+		Part(PartResEmpty, widgetstyle.FontSize(widgetstyle.TextSm)).
+		Part(PartResError, widgetstyle.As(widgetstyle.DangerWash), widgetstyle.FontSize(widgetstyle.TextSm)).
 		Stylesheet()
 }
