@@ -87,7 +87,7 @@ func EnableStaffDay(admin *apptest.Session, weekday int) {
 	admin.Find(clsWeekBand).WithAttr("data-day", strconv.Itoa(weekday)).ExpectVisible()
 }
 
-// OpenBookingToSlots abre «Reserva Hora» y elige especialidad, servicio y profesional hasta quedar en el paso 3 (calendario).
+// OpenBookingToSlots abre «Appointment booking» y elige especialidad, servicio y profesional hasta quedar en el paso 3 (calendario).
 func OpenBookingToSlots(ses *apptest.Session, specialty, service, professional string) {
 	ses.OpenScreen(bookingui.ID)
 	ses.Find(clsChip).WithText(specialty).Click()
@@ -111,7 +111,7 @@ func ExpectNoDayButton(ses *apptest.Session, dateYYYYMMDD string) {
 	ses.Find(clsDay).WithAttr("data-date", dateYYYYMMDD).Child(clsDayButton).ExpectGone()
 }
 
-// BookSlot reserva una hora en «Reserva Hora» para un paciente ya existente; si confirm es true confirma en el paso 6,
+// BookSlot reserva una hora en «Appointment booking» para un paciente ya existente; si confirm es true confirma en el paso 6,
 // si es false deja la reserva en estado PENDING tras crearla en el paso 5.
 func BookSlot(ses *apptest.Session, specialty, service, professional, dateYYYYMMDD, hourHHMM, patientRut, patientName string, pickPatient func(*apptest.Session, string, string), confirm bool) {
 	OpenBookingToSlots(ses, specialty, service, professional)

@@ -1,5 +1,7 @@
 package ui
 
+import "webtyp.com/lang"
+
 // ID es la identidad de este módulo: prefijo de recurso RBAC en el servidor,
 // ruta de navegación en el cliente. Compartido por svg.go y browser.go.
 const ID = "appointment_booking"
@@ -11,7 +13,7 @@ const ID = "appointment_booking"
 // Se llama NavLabel (no Label) porque los archivos de este paquete
 // dot-importan webtyp.com/html para sus elementos, y html.Label() ya usa
 // ese nombre en el alcance de este paquete.
-const NavLabel = "Reserva Hora"
+const NavLabel = "Appointment booking"
 
 // ReservationsID y ReservationsLabel identifican la pantalla «Reservas» del mesón (listado del día y cambios de estado).
 const (
@@ -31,4 +33,4 @@ const (
 )
 
 // PersonalLabel es el texto visible de la pantalla Personal.
-const PersonalLabel = "Agenda del personal"
+const PersonalLabel lang.Text = "Staff schedule"

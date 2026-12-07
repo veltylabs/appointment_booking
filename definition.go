@@ -136,7 +136,7 @@ var ReservationModel = model.Definition{
 		{Name: "employee_service_config_id", Type: model.Text(), NotNull: true, Ref: &EmployeeServiceConfigModel, DB: &model.FieldDB{RefColumn: "id"}},
 		{Name: "staff_idsnapshot", Type: model.Text(), OmitEmpty: true, ServerOnly: true},
 		{Name: "service_idsnapshot", Type: model.Text(), OmitEmpty: true, ServerOnly: true},
-		{Name: "duration_min_snapshot", Type: model.Int(), OmitEmpty: true, ServerOnly: true},
+		{Name: "duration_min_snapshot", Type: model.Int(), Label: "Duration at booking", OmitEmpty: true, ServerOnly: true},
 		{Name: "price_snapshot", Type: model.Float(), OmitEmpty: true, ServerOnly: true},
 		{Name: "currency_snapshot", Type: model.Text(), OmitEmpty: true, ServerOnly: true},
 		{Name: "reservation_time", Type: model.Int(), Item: model.ItemBadge},

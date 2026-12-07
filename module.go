@@ -7,7 +7,6 @@ import (
 	"webtyp.com/fmt"
 	"webtyp.com/model"
 	"webtyp.com/orm"
-	"webtyp.com/svg"
 	"webtyp.com/time"
 )
 
@@ -44,10 +43,6 @@ const (
 	ExcSpecialHours = "SPECIAL_HOURS"
 	ExcBlocked      = "BLOCKED"
 )
-
-// iconAppointmentBooking es la referencia al ícono de marca del módulo — solo el nombre llega al
-// binario wasm; la geometría se declara en svg.go (registrado por IconSvg en svg.go).
-const iconAppointmentBooking = svg.Icon("appointment-booking-module")
 
 // Eventos de dominio emitidos por este módulo.
 const (

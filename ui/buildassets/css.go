@@ -1,74 +1,78 @@
-//go:build !wasm
-
-package ui
+package buildassets
 
 import (
+	"github.com/veltylabs/appointment_booking/ui"
 	"webtyp.com/css"
 	"webtyp.com/widget"
 	"webtyp.com/widgetstyle"
 )
 
-// RenderCSS es el chrome de la pestaña "Horario".
-func (s *ScheduleView) RenderCSS() *css.Stylesheet {
-	return widgetstyle.For(s).
+// scheduleCSS es el chrome de la pestaña "Schedule".
+func scheduleCSS() *css.Stylesheet {
+	return widgetstyle.For(&ui.ScheduleView{}).
 		Root(
 			widgetstyle.Fill(),
 		).
-		Part(PartHeader,
+		Part(ui.PartHeader,
 			widgetstyle.Row(widgetstyle.Space2),
 			widgetstyle.CenterContent(),
 		).
 		Stylesheet()
 }
 
-// RenderCSS es el chrome de la pestaña "Servicios".
-func (s *ServiceConfigView) RenderCSS() *css.Stylesheet {
-	return widgetstyle.For(s).
+// serviceConfigCSS es el chrome de la pestaña "Services".
+func serviceConfigCSS() *css.Stylesheet {
+	return widgetstyle.For(&ui.ServiceConfigView{}).
 		Root(
 			widgetstyle.Fill(),
 		).
-		Part(PartServiceHeader,
+		Part(ui.PartServiceHeader,
 			widgetstyle.Row(widgetstyle.Space2),
 			widgetstyle.CenterContent(),
 		).
 		Stylesheet()
 }
 
-// RenderCSS es la reserva en 6 pasos: columna con aire, error y aviso
+// bookingFlowCSS es la reserva en 6 pasos: columna con aire, error y aviso
 // visibles, formularios en columna, botón principal y panel final.
-func (f *BookingFlow) RenderCSS() *css.Stylesheet {
-	return widgetstyle.For(f).
+func bookingFlowCSS() *css.Stylesheet {
+	return widgetstyle.For(&ui.BookingFlow{}).
 		// KeepSize: dentro del panel con scroll del shell, la reserva crece con
 		// su contenido; si se encogiera, el calendario taparía los pasos de abajo.
 		Root(widgetstyle.Stack(widgetstyle.Space4), widgetstyle.Pad(widgetstyle.Space4), widgetstyle.KeepSize()).
-		Part(PartFlowStep, widgetstyle.Stack(widgetstyle.Space3)).
-		Part(PartFlowError, widgetstyle.As(widgetstyle.DangerWash), widgetstyle.FontSize(widgetstyle.TextSm)).
-		Part(PartFlowNotice, widgetstyle.FontSize(widgetstyle.TextSm)).
-		Part(PartFlowField, widgetstyle.Stack(widgetstyle.Space1)).
-		Part(PartFlowCheck, widgetstyle.Row(widgetstyle.Space2)).
-		Part(PartFlowInput, widgetstyle.As(widgetstyle.Field), widgetstyle.Round(widgetstyle.RadiusMd), widgetstyle.PadInline(widgetstyle.Space3), widgetstyle.ControlBox()).
-		Part(PartFlowActions, widgetstyle.Row(widgetstyle.Space2)).
-		Part(PartFlowAction, widgetstyle.Button(widgetstyle.Primary)).
-		When(widget.Busy, PartFlowAction, widgetstyle.As(widgetstyle.Inactive)).
-		Part(PartFlowTitle, widgetstyle.FontSize(widgetstyle.TextLg), widgetstyle.FontWeight(widgetstyle.WeightBold)).
-		Part(PartFlowFinal, widgetstyle.Stack(widgetstyle.Space3), widgetstyle.As(widgetstyle.Panel), widgetstyle.Pad(widgetstyle.Space4)).
+		Part(ui.PartFlowStep, widgetstyle.Stack(widgetstyle.Space3)).
+		Part(ui.PartFlowError, widgetstyle.As(widgetstyle.DangerWash), widgetstyle.FontSize(widgetstyle.TextSm)).
+		Part(ui.PartFlowNotice, widgetstyle.FontSize(widgetstyle.TextSm)).
+		Part(ui.PartFlowField, widgetstyle.Stack(widgetstyle.Space1)).
+		Part(ui.PartFlowCheck, widgetstyle.Row(widgetstyle.Space2)).
+		Part(ui.PartFlowInput, widgetstyle.As(widgetstyle.Field), widgetstyle.Round(widgetstyle.RadiusMd), widgetstyle.PadInline(widgetstyle.Space3), widgetstyle.ControlBox()).
+		Part(ui.PartFlowActions, widgetstyle.Row(widgetstyle.Space2)).
+		Part(ui.PartFlowAction, widgetstyle.Button(widgetstyle.Primary)).
+		When(widget.Busy, ui.PartFlowAction, widgetstyle.As(widgetstyle.Inactive)).
+		Part(ui.PartFlowTitle, widgetstyle.FontSize(widgetstyle.TextLg), widgetstyle.FontWeight(widgetstyle.WeightBold)).
+		Part(ui.PartFlowFinal, widgetstyle.Stack(widgetstyle.Space3), widgetstyle.As(widgetstyle.Panel), widgetstyle.Pad(widgetstyle.Space4)).
 		Stylesheet()
 }
 
-// RenderCSS es el estilo de la pantalla «Reservas» del mesón.
-func (v *ReservationsView) RenderCSS() *css.Stylesheet {
-	return widgetstyle.For(v).
+// reservationsCSS es el estilo de la pantalla «Reservations» del mesón.
+func reservationsCSS() *css.Stylesheet {
+	return widgetstyle.For(&ui.ReservationsView{}).
 		Root(widgetstyle.Stack(widgetstyle.Space4), widgetstyle.Pad(widgetstyle.Space4), widgetstyle.KeepSize()).
-		Part(PartResToolbar, widgetstyle.Row(widgetstyle.Space3), widgetstyle.CenterContent()).
-		Part(PartResList, widgetstyle.Stack(widgetstyle.Space2)).
-		Part(PartResRow, widgetstyle.Row(widgetstyle.Space3), widgetstyle.CenterContent(), widgetstyle.As(widgetstyle.Panel), widgetstyle.Pad(widgetstyle.Space3)).
-		Part(PartResInfo, widgetstyle.Stack(widgetstyle.Space1), widgetstyle.Grow()).
-		Part(PartResTime, widgetstyle.FontWeight(widgetstyle.WeightBold)).
-		Part(PartResMeta, widgetstyle.FontSize(widgetstyle.TextSm)).
-		Part(PartResStatus, widgetstyle.FontSize(widgetstyle.TextSm), widgetstyle.FontWeight(widgetstyle.WeightBold)).
-		Part(PartResActions, widgetstyle.Row(widgetstyle.Space2)).
-		Part(PartResAction, widgetstyle.Button(widgetstyle.Subtle)).
-		Part(PartResEmpty, widgetstyle.FontSize(widgetstyle.TextSm)).
-		Part(PartResError, widgetstyle.As(widgetstyle.DangerWash), widgetstyle.FontSize(widgetstyle.TextSm)).
+		Part(ui.PartResToolbar, widgetstyle.Row(widgetstyle.Space3), widgetstyle.CenterContent()).
+		Part(ui.PartResList, widgetstyle.Stack(widgetstyle.Space2)).
+		Part(ui.PartResRow, widgetstyle.Row(widgetstyle.Space3), widgetstyle.CenterContent(), widgetstyle.As(widgetstyle.Panel), widgetstyle.Pad(widgetstyle.Space3)).
+		Part(ui.PartResInfo, widgetstyle.Stack(widgetstyle.Space1), widgetstyle.Grow()).
+		Part(ui.PartResTime, widgetstyle.FontWeight(widgetstyle.WeightBold)).
+		Part(ui.PartResMeta, widgetstyle.FontSize(widgetstyle.TextSm)).
+		Part(ui.PartResStatus, widgetstyle.FontSize(widgetstyle.TextSm), widgetstyle.FontWeight(widgetstyle.WeightBold)).
+		Part(ui.PartResActions, widgetstyle.Row(widgetstyle.Space2)).
+		Part(ui.PartResAction, widgetstyle.Button(widgetstyle.Subtle)).
+		Part(ui.PartResEmpty, widgetstyle.FontSize(widgetstyle.TextSm)).
+		Part(ui.PartResError, widgetstyle.As(widgetstyle.DangerWash), widgetstyle.FontSize(widgetstyle.TextSm)).
 		Stylesheet()
+}
+
+// RenderCSS lo ejecuta sitec al construir: las cuatro hojas del paquete ui en una.
+func RenderCSS() *css.Stylesheet {
+	return css.NewStylesheet(scheduleCSS(), serviceConfigCSS(), bookingFlowCSS(), reservationsCSS())
 }

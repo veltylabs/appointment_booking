@@ -15,15 +15,15 @@ const (
 	tabSchedule = "schedule"
 	tabServices = "services"
 
-	labelSchedule = "Horario"
-	labelServices = "Servicios"
+	labelSchedule lang.Text = "Schedule"
+	labelServices lang.Text = "Services"
 
-	descBooking        lang.Text = "Reserva de horas médicas y de atención para mesón y recepción."
-	descReservations   lang.Text = "Listado de reservas del día para confirmar, cancelar o registrar inasistencia."
-	descOnline         lang.Text = "Flujo de reserva de horas online para pacientes."
-	descPersonal       lang.Text = "Gestión de personal: horario y configuración de servicios."
-	descSchedule       lang.Text = "Configuración del horario semanal y excepciones de atención."
-	descServicesConfig lang.Text = "Configuración de servicios, duración y precios por profesional."
+	descBooking        lang.Text = "Medical and service appointments booked at the front desk and reception."
+	descReservations   lang.Text = "The day's reservations, to confirm, cancel or mark as no-show."
+	descOnline         lang.Text = "Online appointment booking for patients."
+	descPersonal       lang.Text = "Staff management: working hours and the services each one offers."
+	descSchedule       lang.Text = "Weekly working hours and their exceptions."
+	descServicesConfig lang.Text = "Services, durations and prices for each professional."
 )
 
 // Screens declara las pantallas que este módulo ofrece al menú de la app. El tenant lo pone el servidor en cada
@@ -52,7 +52,7 @@ func Screens(d view.BrowserDeps, steps Steps) []view.Screen {
 	}
 	scheduleScreen := view.Screen{
 		ID:          ScheduleID,
-		Label:       lang.Text(labelSchedule),
+		Label:       labelSchedule,
 		Icon:        PersonalID,
 		Permission:  model.ResourceOf(&ab.WorkCalendarConfigModel),
 		PrimaryCard: schedView,
@@ -62,7 +62,7 @@ func Screens(d view.BrowserDeps, steps Steps) []view.Screen {
 	svcView := NewServiceConfigView(caller)
 	servicesScreen := view.Screen{
 		ID:            PersonalServicesID,
-		Label:         lang.Text(labelServices),
+		Label:         labelServices,
 		Icon:          PersonalID,
 		Permission:    model.ResourceOf(&ab.EmployeeServiceConfigModel),
 		PrimaryCard:   svcView,
@@ -72,7 +72,7 @@ func Screens(d view.BrowserDeps, steps Steps) []view.Screen {
 
 	personalGroup := view.Screen{
 		ID:       PersonalID,
-		Label:    lang.Text(PersonalLabel),
+		Label:    PersonalLabel,
 		Icon:     PersonalID,
 		Help:     descPersonal,
 		Children: []view.Screen{scheduleScreen, servicesScreen},
