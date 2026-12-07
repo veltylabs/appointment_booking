@@ -12,7 +12,7 @@ require (
 	webtyp.com/apptest v0.0.0-00010101000000-000000000000
 	webtyp.com/components v0.8.87
 	webtyp.com/lang v0.1.25
-	webtyp.com/widget v0.6.59
+	webtyp.com/widget v0.6.60
 )
 
 require (
